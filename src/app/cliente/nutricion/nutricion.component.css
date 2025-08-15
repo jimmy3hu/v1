@@ -1,0 +1,223 @@
+:root {
+  --color-primario: #4DB6AC;     /* turquesa */
+  --color-secundario: #455A64;   /* gris azulado */
+  --color-acento: #6FAF8F;       /* verde veterinario */
+  --color-alerta: #D77C7C;       /* rojo suave */
+  --color-fondo: #E3F6F5;        /* celeste humo */
+}
+
+/* Fondo general */
+.blog-nutricion {
+  padding: 2rem;
+  background-color: var(--color-fondo);
+  color: var(--color-secundario);
+  font-family: 'Segoe UI', sans-serif;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+/* Encabezado */
+.blog-header h1 {
+  font-size: 2.4rem;
+  color: var(--color-primario);
+  margin-bottom: 0.5rem;
+}
+
+.blog-header h2 {
+  font-size: 1.4rem;
+  color: var(--color-secundario);
+  margin-bottom: 1rem;
+}
+
+.blog-intro {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+/* Secciones en dos columnas */
+.blog-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-bottom: 3rem;
+  align-items: flex-start;
+}
+
+.blog-text {
+  flex: 1 1 55%;
+}
+
+.blog-image {
+  flex: 1 1 40%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.blog-image img {
+  max-width: 100%;
+  height: auto;
+  max-height: 280px;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}
+
+/* Títulos de sección */
+.blog-text h3 {
+  font-size: 1.5rem;
+  color: var(--color-acento);
+  margin-bottom: 1rem;
+}
+
+.blog-text h4 {
+  font-size: 1.2rem;
+  color: var(--color-secundario);
+  margin-top: 1rem;
+}
+
+/* Grillas internas */
+.nutrientes-grid,
+.alimentos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.nutrientes-grid div,
+.alimentos-grid div {
+  background-color: #fff;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 0 6px rgba(0,0,0,0.05);
+}
+
+/* Espaciado extra entre bloques de alimentos */
+.alimentos-grid div {
+  margin-bottom: 0.5rem;
+}
+
+/* Bloque de alimentos a evitar */
+.alimentos-grid div:last-child {
+  background-color: var(--color-alerta);
+  color: white;
+}
+
+/* Botón */
+.btn-acento {
+  background-color: var(--color-acento);
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.btn-acento:hover {
+  background-color: var(--color-primario);
+}
+
+.btn-consulta:active {
+  transform: scale(0.95);
+}
+
+.btn-consulta::after {
+  content: "🐾";
+  margin-left: 0.5rem;
+  transition: transform 0.3s ease;
+}
+
+.btn-consulta:hover::after {
+  transform: translateY(-3px);
+}
+
+/* Sección final centrada */
+.blog-consulta {
+  text-align: left;
+}
+
+/* Sección alimentos + infografía */
+.alimentos-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.alimentos-text {
+  flex: 1 1 55%;
+  min-width: 300px;
+}
+
+.alimentos-infografia {
+  flex: 1 1 40%;
+  min-width: 280px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.alimentos-infografia img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}
+
+/* Responsive */
+@media screen and (max-width: 1400px) {
+  .blog-nutricion {
+    font-size: 0.95rem;
+  }
+
+  .blog-header h1 {
+    font-size: 2rem;
+  }
+
+  .blog-header h2 {
+    font-size: 1.2rem;
+  }
+
+  .btn-consulta {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .blog-row,
+  .alimentos-row {
+    flex-direction: column;
+  }
+
+  .blog-text,
+  .blog-image,
+  .alimentos-text,
+  .alimentos-infografia {
+    flex: 1 1 100%;
+  }
+
+  .blog-image img,
+  .alimentos-infografia img {
+    max-height: 220px;
+  }
+
+  .blog-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .blog-header h2 {
+    font-size: 1.1rem;
+  }
+}
+
+
+
+
+
+
+

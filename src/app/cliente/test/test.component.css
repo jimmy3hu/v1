@@ -1,0 +1,73 @@
+.test-emocional {
+  background-color: #fefefe;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.titulo-test {
+  font-size: 1.8rem;
+  color: #444;
+  font-weight: 600;
+}
+
+.pregunta {
+  margin-bottom: 1.5rem;
+}
+
+.pregunta-texto {
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.form-check {
+  margin-left: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.form-check-input {
+  accent-color: #ff8c42;
+}
+
+.btn-acento {
+  background-color: #ff8c42;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.btn-acento:hover {
+  background-color: #e6762f;
+}
+
+.resultado-test {
+  background-color: #fff8e6;
+  border-left: 6px solid #ff8c42;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.resultado-titulo {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.resultado-descripcion {
+  font-size: 1rem;
+  color: #555;
+  margin-top: 0.5rem;
+}
+
+/* Animación suave */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,6 @@
+<h2>📝 Gestión de Contenido</h2>
+<div *ngFor="let item of contenidos">
+  <label>{{ item.titulo }}</label>
+  <textarea [(ngModel)]="item.texto"></textarea>
+</div>
+<button (click)="guardar()">Guardar cambios</button>

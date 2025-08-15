@@ -1,0 +1,50 @@
+
+
+<form [formGroup]="formularioMascota" (ngSubmit)="guardarMascota()" class="formulario-edicion">
+  <h2 class="titulo-formulario">Editar información de la mascota</h2>
+
+  <div class="formulario-grid">
+    <div class="columna">
+      <label>
+        Nombre
+        <input formControlName="nombre" [ngClass]="{ 'invalido': campoInvalido('nombre') }" />
+      </label>
+
+      <label>
+        Edad
+        <input type="number" formControlName="edad" [ngClass]="{ 'invalido': campoInvalido('edad') }" />
+      </label>
+
+      <label>
+        Sexo
+        <select formControlName="sexo" [ngClass]="{ 'invalido': campoInvalido('sexo') }">
+          <option value="">Seleccionar</option>
+          <option value="Macho">Macho</option>
+          <option value="Hembra">Hembra</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="columna">
+      <label>
+        Raza
+        <input formControlName="raza" [ngClass]="{ 'invalido': campoInvalido('raza') }" />
+      </label>
+
+      <label>
+        Foto URL
+        <input formControlName="fotoUrl" [ngClass]="{ 'invalido': campoInvalido('fotoUrl') }" />
+      </label>
+
+      <label>
+        Observaciones
+        <input formControlName="observaciones" />
+      </label>
+    </div>
+  </div>
+
+  <div class="botones">
+    <button type="submit">Guardar</button>
+    <button type="button" (click)="cancelar()">Cancelar</button>
+  </div>
+</form>

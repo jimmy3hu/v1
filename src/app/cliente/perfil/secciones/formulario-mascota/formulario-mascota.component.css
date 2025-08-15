@@ -1,0 +1,153 @@
+:root {
+  --color-primario: #4DB6AC;
+  --color-acento: #6FAF8F;
+  --color-secundario: #455A64;
+  --color-fondo: #E3F6F5;
+}
+
+/* 🐶 Formulario principal */
+.formulario-mascota-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 2.5rem 3rem;
+  background-color: var(--color-fondo);
+  background-repeat: repeat;
+  background-size: 120px;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  max-width: 1000px;
+  margin: 2rem auto;
+}
+
+/* 🐾 Título del formulario */
+.titulo-formulario {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--color-primario);
+  text-align: center;
+}
+
+/* 📸 Bloque de foto */
+.bloque-foto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+/* 🖼️ Imagen cargada */
+.bloque-foto img {
+  width: 100%;
+  max-width: 160px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+  background-color: #f0f0f0;
+  box-shadow: 0 0 4px var(--color-acento);
+  transition: aspect-ratio 0.3s ease;
+}
+
+/* 📎 Botón de carga de archivo */
+.archivo {
+  background-color: #fff;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.archivo input[type="file"] {
+  display: none;
+}
+
+/* 🧬 Bloque de datos */
+.bloque-datos {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+/* 📐 Columnas del formulario */
+.columna {
+  flex: 1 1 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* 🏷️ Etiquetas */
+label {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+/* ✏️ Inputs y selects */
+input,
+select {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.95rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+  background-color: #fff;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--color-primario);
+  outline: none;
+}
+
+/* 🎯 Botones */
+.botones {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+button {
+  padding: 0.7rem 1.4rem;
+  background-color: var(--color-primario);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background-color: var(--color-acento);
+}
+
+button:disabled {
+  background-color: var(--color-secundario);
+  cursor: not-allowed;
+}
+
+/* 🐾 Placeholder emocional */
+.foto-placeholder {
+  width: 100%;
+  max-width: 160px;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  background-color: #f0f0f0;
+  box-shadow: 0 0 4px var(--color-acento);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: #777;
+  font-weight: 500;
+  text-transform: lowercase;
+  text-align: center;
+}
+
+

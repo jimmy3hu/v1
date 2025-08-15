@@ -1,0 +1,94 @@
+<div *ngFor="let mascota of mascotas ?? []" class="mascota-panel">
+  <!-- 🐶 Encabezado con foto y nombre -->
+  <div class="mascota-header">
+    <img *ngIf="mascota.fotoUrl" [src]="mascota.fotoUrl" alt="{{ mascota.nombre }}" class="mascota-foto" />
+    <h3>{{ mascota.nombre }}</h3>
+  </div>
+
+  <!-- 🩺 Contenido de tratamientos -->
+  <div class="tratamientos-contenido">
+    <ng-container *ngIf="(mascota.tratamientos?.length ?? 0) > 0; else estadoVacio">
+      <ul class="tratamientos-lista">
+        <li *ngFor="let t of mascota.tratamientos ?? []" class="tratamiento-item">
+          <strong>{{ t.nombre }}</strong> —
+          <span>{{ t.fechaInicio | date:'mediumDate' }}</span>
+          <span *ngIf="t.fechaFin"> → {{ t.fechaFin | date:'mediumDate' }}</span>
+          <small *ngIf="t.veterinario"> ({{ t.veterinario }}) </small>
+          <small *ngIf="t.observaciones"> — {{ t.observaciones }} </small>
+          <button class="boton-accion" (click)="eliminarTratamiento(mascota, t)">🗑 Eliminar</button>
+        </li>
+      </ul>
+    </ng-container>
+
+    <!-- 🐾 Estado vacío emocional -->
+    <ng-template #estadoVacio>
+      <div class="estado-vacio">
+        🐾 <strong>{{ mascota.nombre }}</strong> no tiene tratamientos registrados.<br />
+        Puedes agregarlos manualmente o desde el servicio clínico.
+      </div>
+    </ng-template>
+
+    <!-- ➕ Botón para agregar nuevo tratamiento -->
+    <button class="boton-agregar" (click)="abrirFormulario(mascota)">➕ Agregar tratamiento</button>
+
+    <!-- 📄 Formulario flotante -->
+    <div *ngIf="mascotaMostrandoFormulario === mascota.id" class="formulario-tratamiento w-50">
+      <div class="form-row">
+        <label for="nombreTratamiento">Nombre del tratamiento</label>
+        <input
+          id="nombreTratamiento"
+          list="tratamientos-sugeridos"
+          [(ngModel)]="nuevoTratamiento.nombre"
+          placeholder="Ej. Antibiótico, Suplemento..."
+          class="input-tratamiento"
+        />
+        <!-- ✅ Sugerencias clínicas -->
+        <datalist id="tratamientos-sugeridos">
+          <option value="Antibiótico"></option>
+          <option value="Antiinflamatorio"></option>
+          <option value="Suplemento nutricional"></option>
+          <option value="Desparasitante oral"></option>
+          <option value="Desparasitante externo"></option>
+          <option value="Analgésico"></option>
+          <option value="Antialérgico"></option>
+          <option value="Antifúngico"></option>
+          <option value="Gastroprotector"></option>
+          <option value="Antiemético"></option>
+          <option value="Suero subcutáneo"></option>
+          <option value="Tratamiento hormonal"></option>
+          <option value="Terapia tópica"></option>
+          <option value="Tratamiento ocular"></option>
+          <option value="Tratamiento dental"></option>
+        </datalist>
+      </div>
+
+      <div class="form-row">
+        <label for="fechaInicio">Fecha de inicio</label>
+        <input id="fechaInicio" type="date" [(ngModel)]="nuevoTratamiento.fechaInicio" />
+      </div>
+
+      <div class="form-row">
+        <label for="fechaFin">Fecha de fin (opcional)</label>
+        <input id="fechaFin" type="date" [(ngModel)]="nuevoTratamiento.fechaFin" />
+      </div>
+
+      <div class="form-row">
+        <label for="veterinario">Veterinario (opcional)</label>
+        <input id="veterinario" [(ngModel)]="nuevoTratamiento.veterinario" />
+      </div>
+
+      <div class="form-row">
+        <label for="observaciones">Observaciones</label>
+        <textarea id="observaciones" [(ngModel)]="nuevoTratamiento.observaciones" placeholder="Observaciones"></textarea>
+      </div>
+
+      <div class="botones-formulario">
+        <button class="boton-accion" (click)="guardarTratamiento(mascota)">Guardar</button>
+        <button class="boton-accion" (click)="cerrarFormulario()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+

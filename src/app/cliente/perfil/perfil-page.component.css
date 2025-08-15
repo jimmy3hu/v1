@@ -1,0 +1,180 @@
+:root {
+  --color-primario: #4DB6AC;     /* turquesa */
+  --color-secundario: #455A64;   /* gris azulado */
+  --color-acento: #6FAF8F;       /* verde veterinario */
+  --color-alerta: #D77C7C;       /* rojo suave */
+  --color-fondo: #E3F6F5;        /* celeste humo */
+  --color-texto: #333;           /* texto neutro */
+}
+
+.encabezado-perfil {
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-primario);
+  padding: 1.5rem 2rem 2rem 2rem; 
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  text-align: left; 
+  animation: fadeIn 0.6s ease-in;
+  font-family: 'Inter', sans-serif;
+  max-width: 720px; 
+  margin-left: auto; 
+  margin-right: 2rem; 
+}
+.saludo-unica {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 1rem; 
+  color: #34495e;
+}
+
+.mensaje-bienvenida {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 1.5rem; 
+  padding-left: 0.5rem; 
+}
+
+
+/* 🎂 Mensajes emocionales adicionales */
+.mensaje-cumple {
+  background-color: #fff8e1;
+  border-left: 4px solid #ffb300;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  margin: 0.5rem auto;
+  max-width: 600px;
+}
+
+.mensaje-estado {
+  background-color: #e0f7fa;
+  border-left: 4px solid #00acc1;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  margin: 0.5rem auto;
+  max-width: 600px;
+}
+
+/* 👤 Panel de perfil */
+.perfil-usuario {
+  padding: 2rem;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  font-family: 'Inter', sans-serif;
+  color: #2c3e50;
+  max-width: 960px;
+  margin: auto;
+}
+
+.card-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.foto-bloque {
+  flex: 0 0 160px;
+  display: flex;
+  justify-content: center;
+}
+
+.imagen-perfil {
+  width: 160px;
+  height: 160px;
+  aspect-ratio: 1 / 1;  
+  border-radius: 12px;
+  object-fit: cover;
+  border: 2px solid #ddd;
+  background-color: #f0f0f0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.datos-grid {
+  flex: 1 1 400px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+}
+
+.campo label {
+  font-weight: 500;
+  color: #888;
+  margin-bottom: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.campo span {
+  font-size: 1rem;
+  color: #2c3e50;
+}
+
+.campo span.vacio {
+  color: #aaa;
+  font-style: italic;
+}
+
+/* ✏️ Botón de edición */
+.acciones-perfil {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.btn-editar {
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  padding: 0.7rem 1.4rem;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-editar:hover {
+  background-color: #43a047;
+  transform: scale(1.03);
+}
+
+/* ✨ Animación */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* 🌬️ Espaciado emocional entre bloques */
+.espacio-inferior {
+  margin-bottom: 2.5rem;
+}
+.bloque-saludo {
+  margin-bottom: 2rem;
+  animation: fadeInSaludo 0.8s ease-out;
+}
+
+@keyframes fadeInSaludo {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.ajuste-saludo {
+  margin-top: 2rem;       
+  margin-left: 2.5rem;    
+  max-width: 640px;       
+  padding-left: 1rem;     
+}
+.espacio-final {
+  margin-bottom: 4rem; 
+}

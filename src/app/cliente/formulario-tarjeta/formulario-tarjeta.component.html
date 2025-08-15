@@ -1,0 +1,123 @@
+<section class="formulario-pago-wrapper mt-5">
+  <h4 class="mb-3 text-center text-primary">Ingresa los datos de tu tarjeta</h4>
+
+  <!-- 🎨 Medios de pago aceptados -->
+  <div class="medios-pago-wrapper text-center mb-4">
+    <p class="text-muted mb-2">Aceptamos los siguientes medios de pago:</p>
+    <div class="logos-pago d-flex justify-content-center flex-wrap gap-3">
+      <img src="./../../../assets/images/visa.svg" alt="Visa" class="logo-pago" />
+      <img src="./../../../assets/images/mastercard.svg" alt="Mastercard" class="logo-pago" />
+      <img src="./../../../assets/images/diners.svg" alt="Diners Club" class="logo-pago" />
+      <img src="./../../../assets/images/amex.svg" alt="American Express" class="logo-pago" />
+      <img src="./../../../assets/images/applepay.svg" alt="Apple Pay" class="logo-pago" />
+      <img src="./../../../assets/images/googlepay.svg" alt="Google Pay" class="logo-pago" />
+      <img src="./../../../assets/images/yape.svg" alt="Yape" class="logo-pago" />
+      <img src="./../../../assets/images/plin.svg" alt="Plin" class="logo-pago" />
+    </div>
+  </div>
+
+  <!-- 💳 Formulario de tarjeta -->
+  <form class="formulario-tarjeta">
+    <div class="mb-3">
+      <label for="nombre" class="form-label">👤 Titular de la tarjeta</label>
+      <input
+        type="text"
+        id="nombre"
+        [(ngModel)]="nombre"
+        name="nombre"
+        class="form-control"
+        placeholder="Nombre completo"
+      />
+    </div>
+
+    <div class="mb-3 position-relative">
+      <label for="numero" class="form-label">💳 Número de tarjeta</label>
+      <input
+        type="text"
+        id="numero"
+        [(ngModel)]="numero"
+        name="numero"
+        class="form-control"
+        placeholder="XXXX XXXX XXXX XXXX"
+        (input)="detectarTipoTarjeta()"
+      />
+      <img
+        *ngIf="iconoTarjeta"
+        [src]="iconoTarjeta"
+        alt="Tipo de tarjeta"
+        class="icono-tarjeta"
+      />
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label for="expiracion" class="form-label">📅 Fecha de expiración</label>
+        <input
+          type="text"
+          id="expiracion"
+          [(ngModel)]="expiracion"
+          name="expiracion"
+          class="form-control"
+          placeholder="MM/AA"
+          maxlength="5"
+          (input)="formatearExpiracion()"
+        />
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="cvv" class="form-label">🔒 CVV</label>
+        <input
+          type="text"
+          id="cvv"
+          [(ngModel)]="cvv"
+          name="cvv"
+          class="form-control"
+          placeholder="XXX"
+        />
+      </div>
+    </div>
+
+    <div class="form-check mb-3">
+      <input
+        type="checkbox"
+        id="confirmar"
+        class="form-check-input"
+        [(ngModel)]="confirmar"
+        name="confirmar"
+      />
+      <label for="confirmar" class="form-check-label">
+        Confirmo el pago con esta tarjeta
+      </label>
+    </div>
+  </form>
+
+  <!-- 📱 Opciones de pago -->
+  <div class="mt-4 text-center">
+    <p class="text-muted">¿Cómo deseas pagar?</p>
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+      <button type="button" class="boton-pago" (click)="mostrarQR()">📱 Generar QR</button>
+      <button type="button" class="btn btn-confirmar" (click)="confirmarPago()" [disabled]="procesando">
+      <span *ngIf="!procesando">💸 Confirmar pago</span>
+      <span *ngIf="procesando">
+      <i class="spinner-border spinner-border-sm"></i> Procesando...
+      </span>
+      </button>
+    </div>
+
+    <div *ngIf="mostrarQr" class="qr-wrapper mt-3">
+      <img [src]="qrYapePlin" alt="QR Yape/Plin" class="qr-img" />
+      <p class="text-muted mt-2">Escanea el código con tu app de pagos</p>
+    </div>
+  </div>
+
+  <!-- ✅ Toast emocional -->
+  <div *ngIf="mostrarToast" class="toast-pago mt-4 text-center">
+    <div [ngClass]="toastTipo === 'error' ? 'alert alert-danger' : 'alert alert-success'" role="alert">
+      {{ toastMensaje }}
+    </div>
+  </div>
+</section>
+
+
+
+
+

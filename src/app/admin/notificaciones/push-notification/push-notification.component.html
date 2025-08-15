@@ -1,0 +1,68 @@
+<div class="push-panel">
+  <div class="formulario">
+    <h3>📢 Enviar notificación Push</h3>
+
+    <div class="form-group">
+      <label for="titulo">Título</label>
+      <div class="input-wrapper">
+        <input
+          id="titulo"
+          type="text"
+          [(ngModel)]="titulo"
+          placeholder="Ej. ¡Tu mascota te espera!"
+        />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="mensaje">Mensaje</label>
+      <div class="input-wrapper">
+        <textarea
+          id="mensaje"
+          [(ngModel)]="mensaje"
+          placeholder="Ej. Recuerda tu cita hoy a las 4:00 p.m. en AmigoVet 🐾"
+          rows="3"
+        ></textarea>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="segmento">Segmento</label>
+      <div class="input-wrapper">
+        <select id="segmento" [(ngModel)]="segmento">
+          <option value="">Seleccionar segmento</option>
+          <option value="promocion">Promoción general</option>
+          <option value="descuento">Descuento en productos</option>
+          <option value="recordatorio">Recordatorio de cita</option>
+          <option value="postConsulta">Seguimiento post consulta</option>
+          <option value="todos">Todos los clientes</option>
+          <option value="conCita">Clientes con cita hoy</option>
+        </select>
+      </div>
+    </div>
+
+    <button
+      class="boton-push"
+      [disabled]="titulo.trim().length === 0 || mensaje.trim().length === 0 || !segmento"
+      (click)="enviarPush()"
+    >
+      🚀 Enviar Push
+    </button>
+
+    <div *ngIf="mensajeToast" class="toast-push">
+      {{ mensajeToast }}
+    </div>
+  </div>
+
+  <div class="preview-push">
+    <h4>🔍 Vista previa</h4>
+    <div class="notificacion-preview" [ngClass]="segmento">
+      <strong>{{ titulo.trim() || 'Título de ejemplo' }}</strong>
+      <p>{{ mensaje.trim() || 'Aquí se visualizará tu mensaje push' }}</p>
+    </div>
+  </div>
+</div>
+
+
+
+

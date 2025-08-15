@@ -1,0 +1,52 @@
+<div class="mt-5" *ngIf="carrito.length > 0">
+  <h4 class="mb-4">🛒 Carrito ({{ carrito.length }} productos únicos)</h4>
+
+  <ul class="list-group">
+    <li *ngFor="let item of carrito" class="list-group-item d-flex justify-content-between align-items-center">
+      <div class="text-start">
+        <strong>{{ item.nombre }}</strong><br />
+        <small class="text-muted">Precio unitario: S/ {{ item.precio.toFixed(2) }}</small><br />
+        <small class="text-muted">Cantidad: {{ item.cantidad }}</small>
+      </div>
+
+      <div class="d-flex flex-column align-items-end">
+        <span class="badge bg-success mb-2">
+          Subtotal: S/ {{ (item.precio * item.cantidad).toFixed(2) }}
+        </span>
+
+        <div class="btn-group" role="group" aria-label="Controles de cantidad">
+          <button class="btn btn-sm btn-outline-secondary" 
+                  (click)="modificarCantidad(item, -1)" 
+                  [disabled]="item.cantidad <= 1" 
+                  aria-label="Disminuir cantidad">
+            <i class="bi bi-dash-lg"></i>
+          </button>
+
+          <button class="btn btn-sm btn-outline-primary" 
+                  (click)="modificarCantidad(item, 1)" 
+                  aria-label="Aumentar cantidad">
+            <i class="bi bi-plus-lg"></i>
+          </button>
+
+          <button class="btn btn-sm btn-outline-danger" 
+                  (click)="eliminarDelCarrito(item)" 
+                  aria-label="Eliminar del carrito">
+            <i class="bi bi-trash"></i>
+          </button>
+        </div>
+      </div>
+    </li>
+  </ul>
+
+  <p class="mt-4 fw-bold text-end fs-5">
+    Total: <span class="text-success">S/ {{ calcularTotalCarrito().toFixed(2) }}</span>
+  </p>
+
+  <div class="text-end mt-3">
+    <button class="btn btn-success btn-lg" (click)="irAPasarela()" aria-label="Ir a pagar">
+      💳 Ir a pagar
+    </button>
+  </div>
+</div>
+
+

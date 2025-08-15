@@ -1,0 +1,237 @@
+.page-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 🐾 Huellitas decorativas */
+.huella {
+  position: absolute;
+  width: 60px;
+  opacity: 0.25;
+  filter: grayscale(100%) brightness(0.6);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.3s ease;
+  animation: huellaFadeIn 1s ease-out;
+}
+
+.huella:hover {
+  transform: scale(1.2) rotate(10deg);
+}
+
+.seccion-principal {
+  padding: 20px;
+  background-color: var(--color-fondo);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  margin: 10px auto;
+  max-width: 2000px;
+}
+
+/* 🖼️ Carrusel más compacto */
+.carousel-item img {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* 📱 Responsive para móviles */
+@media (max-width: 768px) {
+  .carousel-item img {
+    height: 200px;
+  }
+}
+
+/* 🎯 Estilo del texto sobre el carrusel */
+.carousel-caption {
+  background-color: rgba(198, 250, 245, 0.2); 
+  padding: 16px;
+  border-radius: 8px;
+  color: rgb(252, 251, 251);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.carousel-caption h1 {
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+
+.carousel-caption p {
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.carousel-caption a {
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.carousel-caption .btn {
+  background-color: var(--color-acento);
+  border: none;
+  color: rgb(12, 12, 12);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+.carousel-caption .btn:hover {
+  background-color: #6fa88a;
+}
+
+/* 📚 Blog y consejos */
+.blog-consejos h2 {
+  color: #3c3c3c;
+  font-weight: 600;
+}
+
+.card-title {
+  color: #2a2a2a;
+  font-size: 1rem;
+  font-weight: 200;
+}
+
+.card img {
+  width: 80%;
+  height: 250px;
+  align-items: center;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.card {
+  background-color: transparent;
+  box-shadow: none;
+  border: none;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 16px;
+}
+
+.btn-outline-primary {
+  border-color: #6FAF8F;
+  color: #6FAF8F;
+}
+
+.btn-outline-primary:hover {
+  background-color: #6FAF8F;
+  color: #f5f7f6;
+}
+
+/* 🐾 Beneficios */
+.beneficio-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  gap: 12px;
+  padding: 20px;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: none
+}
+
+/* Tamaños personalizados por ícono */
+.icon-experiencia {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.icon-cuidado {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.icon-emergencia {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+/* Hover animado */
+.icon-experiencia:hover,
+.icon-cuidado:hover,
+.icon-emergencia:hover {
+  transform: scale(1.05);
+}
+
+/* Altura personalizada por tarjeta */
+.beneficio-item.experiencia {
+  min-height: 320px;
+}
+
+.beneficio-item.cuidado {
+  min-height: 300px;
+}
+
+.beneficio-item.emergencia {
+  min-height: 310px;
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+  .beneficio-item {
+    min-height: auto;
+  }
+
+  .icon-experiencia,
+  .icon-cuidado,
+  .icon-emergencia {
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* Opcional: testimonios */
+.testimonio-card {
+  padding: 20px;
+  border-radius: 0px;
+  box-shadow: none;
+  margin-bottom: 20px;
+  background-color: transparent;
+}
+
+.foto-mascota {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  border: 3px solid var(--color-acento);
+}
+.btn-reserva {
+  background-color: transparent;
+  color: #fff;
+  box-shadow: none;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  display: inline-block;
+  margin-top: 16px;
+}
+
+.btn-reserva:hover {
+  background-color: #6fa88a; 
+  transform: scale(1.05);
+}
+

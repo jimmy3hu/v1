@@ -1,0 +1,80 @@
+:root {
+  --color-primario: #4DB6AC;     /* turquesa */
+  --color-secundario: #455A64;   /* gris azulado */
+  --color-acento: #6FAF8F;       /* verde veterinario */
+  --color-alerta: #D77C7C;       /* rojo suave */
+  --color-fondo: #E3F6F5;        /* celeste humo */
+  --color-texto: #333;           /* texto neutro */
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+app-root {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  padding-bottom: 2rem; 
+}
+
+.seccion-principal {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.huella {
+  position: absolute;
+  width: 40px;
+  opacity: 0.15;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.huella-top-left {
+  top: 20px;
+  left: 20px;
+}
+
+.huella-bottom-left {
+  bottom: 20px;
+  left: 20px;
+}
+
+.huella-floating-1 {
+  top: 200px;
+  left: 40%;
+  animation: flotar 6s ease-in-out infinite;
+}
+
+@keyframes flotar {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(10deg);
+  }
+}
+
+footer {
+  margin-top: auto;
+  background-color: var(--color-secundario);
+  color: white;
+  padding: 1.5rem 2rem;
+  text-align: center;
+  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.1); 
+}
+
+

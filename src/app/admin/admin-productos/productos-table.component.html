@@ -1,0 +1,27 @@
+<table class="table table-hover align-middle shadow-sm">
+  <thead class="table-light">
+    <tr>
+      <th>Imagen</th>
+      <th>Nombre</th>
+      <th>Categoría</th>
+      <th>Precio</th>
+      <th>Stock</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let producto of productos">
+      <td>
+        <img [src]="producto.thumbnail || (producto.images?.[0] || '')" alt="{{ producto.title }}" width="60" height="60" class="rounded shadow-sm" />
+      </td>
+      <td>{{ producto.title }}</td>
+      <td>{{ producto.category }}</td>
+      <td>S/ {{ producto.price.toFixed(2) }}</td>
+      <td>{{ producto.stock }}</td>
+      <td>
+        <button class="btn btn-sm btn-detalles me-2" (click)="editar(producto)">✏️ Editar</button>
+        <button class="btn btn-sm btn-eliminar" (click)="eliminar(producto)">🗑️ Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,173 @@
+<!-- 🛡️ Formulario fantasma para distraer autofill -->
+<form style="display:none;">
+  <input type="text" name="usuario_fake" autocomplete="username" />
+  <input type="password" name="clave_fake" autocomplete="current-password" />
+</form>
+
+<div class="contenedor-formulario">
+  <!-- 🎯 Columna izquierda: Formulario -->
+  <div class="formulario-cita">
+    <h1 class="titulo-formulario">Reserva tu cita de emergencia</h1>
+    <div class="contenedor-subtexto">
+      <p class="subtexto">Estamos aquí para ayudarte en los momentos más urgentes</p>
+      <span class="huellitas-deco">🐾</span>
+    </div>
+
+    <!-- 🧠 Formulario principal -->
+    <form
+      #formulario="ngForm"
+      id="formReserva"
+      (ngSubmit)="reservar(formulario)"
+      autocomplete="off"
+      novalidate
+    >
+      <!-- 🧼 Campo: Nombre -->
+      <div class="campo-formulario">
+        <label for="nombre" class="form-label">Nombre completo</label>
+        <input
+          type="text"
+          id="nombre"
+          name="name"
+          [(ngModel)]="reserva.name"
+          (ngModelChange)="actualizarEstadoBurbuja()"
+          class="form-control campo-nombre"
+          required
+          autocomplete="off"
+          autocapitalize="none"
+        />
+      </div>
+
+      <!-- 🧼 Campo: Correo -->
+      <div class="campo-formulario">
+        <label for="correo" class="form-label">Correo electrónico</label>
+        <input
+          type="email"
+          id="correo"
+          name="email"
+          [(ngModel)]="reserva.email"
+          (ngModelChange)="actualizarEstadoBurbuja()"
+          class="form-control"
+          required
+          autocomplete="off"
+          autocapitalize="none"
+        />
+      </div>
+
+      <!-- 🧼 Campo: Teléfono -->
+      <div class="campo-formulario">
+        <label for="telefono" class="form-label">Teléfono</label>
+        <input
+          type="tel"
+          id="telefono"
+          name="phone"
+          [(ngModel)]="reserva.phone"
+          (ngModelChange)="actualizarEstadoBurbuja()"
+          class="form-control"
+          required
+          autocomplete="off"
+          autocapitalize="none"
+        />
+      </div>
+
+      <!-- 🧼 Campo: Dirección -->
+      <div class="campo-formulario">
+        <label for="direccion" class="form-label">Dirección</label>
+        <input
+          type="text"
+          id="direccion"
+          name="address"
+          [(ngModel)]="reserva.address"
+          (ngModelChange)="actualizarEstadoBurbuja()"
+          class="form-control"
+          required
+          autocomplete="off"
+          autocapitalize="none"
+        />
+      </div>
+
+      <!-- 🐾 Campo: Mascota -->
+      <div class="campo-formulario">
+        <label for="mascota" class="form-label">Tipo de mascota</label>
+        <select
+          id="mascota"
+          name="pet"
+          [(ngModel)]="reserva.pet"
+          (ngModelChange)="actualizarEstadoBurbuja()"
+          class="form-control"
+          required
+        >
+          <option value="">Seleccione</option>
+          <option value="perro">Perro</option>
+          <option value="gato">Gato</option>
+          <option value="otro">Otro</option>
+        </select>
+      </div>
+
+      <!-- 🧠 Campo: Motivo -->
+      <div class="campo-formulario">
+        <label for="motivo" class="form-label">Motivo de la emergencia</label>
+        <textarea
+          id="motivo"
+          name="motivo"
+          [(ngModel)]="reserva.motivo"
+          (ngModelChange)="actualizarEstadoBurbuja()"
+          class="form-control"
+          rows="3"
+          required
+          autocomplete="off"
+          autocapitalize="none"
+        ></textarea>
+      </div>
+
+      <!-- 🎯 Botón de envío -->
+      <button
+        type="submit"
+        class="btn-formulario"
+        [disabled]="cargandoCita || reservaExitosa"
+        [class.btn-exito]="reservaExitosa"
+      >
+        {{ cargandoCita ? 'Procesando...' : reservaExitosa ? '✅ Listo' : 'Ingresar reserva' }}
+      </button>
+
+      <!-- 🎉 Burbuja de confirmación -->
+      <div *ngIf="reservaExitosa" class="burbuja-confirmacion">
+        <span class="texto-burbuja">
+      {{ '¡Reserva realizada con éxito, ' + nombreReservaExitosa + '! ' + obtenerEmoji(reserva.pet || '') }}
+        </span>
+        <small class="auto-close-text"></small>
+      </div>
+    </form>
+  </div>
+
+  <!-- 🐶 -->
+  <div class="imagen-perrito">
+    <img src="assets/images/perrito.png" alt="Imagen decorativa de perrito preocupado" />
+    <div class="burbuja-texto">
+      {{ mensajeDecorativo }}
+    </div>
+  </div>
+</div>
+
+<!-- ⏳ Overlay de carga -->
+<div *ngIf="cargandoCita" class="overlay-carga">
+  <div class="spinner-border text-primary" role="status"></div>
+  <h5>Procesando tu reserva...</h5>
+  <p>Por favor no cierres esta página 🐾</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,144 @@
+<body>
+  <div class="layout-pagina">
+    <header>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="contenido-principal">
+      <div class="container mt-5 position-relative">
+        <div class="row">
+          <!-- Columna del formulario -->
+          <div class="col-lg-8 col-md-12 formulario-wrapper">
+            <h2 class="titulo-formulario mb-4">Formulario para registrar su cita</h2>
+
+            <form [formGroup]="citaForm" (ngSubmit)="enviarCita()" class="formulario-cita">
+              <!-- Nombre del Cliente -->
+              <div class="mb-3 campo-formulario">
+                <label for="nombreCliente" class="form-label">Nombre del Cliente</label>
+                <input
+                  type="text"
+                  class="form-control campo-nombre"
+                  formControlName="nombreCliente"
+                  (blur)="formatearNombre()"
+                  [ngClass]="{ 'nombre-corregido': nombreCorregido }"
+                />
+                <div *ngIf="citaForm.get('nombreCliente')?.touched && citaForm.get('nombreCliente')?.invalid" class="mensaje-error">
+                  Este campo es obligatorio.
+                </div>
+
+                <div *ngIf="nombreCorregido" class="burbuja-texto mt-2">
+                  ¡Tu nombre ya luce más bonito! 😊
+                </div>
+              </div>
+
+              <!-- Fecha -->
+              <div class="mb-3 campo-formulario">
+                <label for="fecha" class="form-label">Fecha</label>
+                <input
+                  type="date"
+                  class="form-control"
+                  formControlName="fecha"
+                  [min]="fechaMinima"
+                />
+                <div *ngIf="citaForm.get('fecha')?.touched && citaForm.get('fecha')?.invalid" class="mensaje-error">
+                  Este campo es obligatorio.
+                </div>
+              </div>
+
+              <!-- Hora -->
+              <div class="mb-3 campo-formulario">
+                <label for="hora" class="form-label">Hora</label>
+                <input
+                  type="time"
+                  class="form-control"
+                  formControlName="hora"
+                  [disabled]="!citaForm.get('fecha')?.value"
+                  (blur)="actualizarHora($event)"
+                />
+                <div *ngIf="citaForm.get('hora')?.touched && citaForm.get('hora')?.invalid" class="mensaje-error">
+                  Este campo es obligatorio.
+                </div>
+              </div>
+
+              <!-- Observaciones -->
+              <div class="mb-3 campo-formulario">
+                <label for="observaciones" class="form-label">Observaciones</label>
+                <textarea class="form-control" formControlName="observaciones" rows="3"></textarea>
+              </div>
+
+              <!-- Botones -->
+              <div class="mt-4 d-flex gap-3">
+                <button
+                  type="submit"
+                  class="btn btn-success"
+                  [class.loading]="cargandoCita"
+                  [disabled]="cargandoCita"
+                >
+                  {{ cargandoCita ? 'Procesando...' : 'Registrar Cita' }}
+                </button>
+                <button type="button" class="btn btn-secondary" (click)="regresar()" [disabled]="cargandoCita">
+                  Regresar
+                </button>
+              </div>
+            </form>
+
+            <!-- Burbuja de éxito post-registro -->
+            <div *ngIf="citaRegistrada" class="burbuja-texto mt-4">
+              {{ estadoBurbuja }}
+            </div>
+          </div>
+
+          <!-- Columna del gatito decorativo -->
+          <div class="col-lg-4 col-md-12 d-flex flex-column align-items-center justify-content-start mt-4 mt-lg-0">
+            <div class="gatito-decorativo text-center">
+              <img
+                src="assets/images/gatito-lamiendo.png"
+                alt="Gatito lamiéndose la patita"
+                class="gatito-animado"
+              />
+              <div class="burbuja-texto" *ngIf="!citaRegistrada">{{ estadoBurbuja }}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overlay de carga emocional -->
+        <div *ngIf="cargandoCita" class="overlay-carga">
+          <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;"></div>
+          <h5 class="text-muted mt-3">Procesando tu reserva con AmigoVet...</h5>
+          <p class="text-secondary">Un momento, estamos confirmando disponibilidad 🐾</p>
+
+          <div class="gatito1">
+            <img
+              src="assets/images/gato1.png"
+              alt="Gatito acompañando"
+              class="gatito-estatico"
+            />
+          </div>
+
+          <div class="burbuja-texto mt-3">
+            ¡Estamos cuidando de cada detalle para ti! 🐾
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <div class="espacio-emocional">
+  <p class="text-center text-muted">Gracias por confiar en AmigoVet 🐾</p>
+</div>
+
+  </div>
+</body>
+
+
+
+
+
+
+
+
+
+
+
+
+

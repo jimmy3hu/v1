@@ -1,0 +1,20 @@
+<app-header-admin *ngIf="rol === 'admin'"></app-header-admin>
+
+<div class="page-wrapper position-relative" style="overflow: hidden;">
+  <!-- 🐾 Huellitas decorativas -->
+  <img src="assets/images/huella-perro.png" class="huella huella-top-left" />
+  <img src="assets/images/huella-gato.png" class="huella huella-top-right" />
+  <img src="assets/images/huella-conejo.png" class="huella huella-bottom-right" />
+  <img src="assets/images/huella-perro.png" class="huella huella-floating-1" />
+  <img src="assets/images/huella-gato.png" class="huella huella-floating-2" />
+  <img src="assets/images/huella-conejo.png" class="huella huella-floating-3" />
+  <img src="assets/images/huella-perro.png" class="huella huella-top-center" />
+  <img src="assets/images/huella-gato.png" class="huella huella-bottom-left" />
+  <img src="assets/images/huella-conejo.png" class="huella huella-floating-4" />
+  <img src="assets/images/huella-perro.png" class="huella huella-floating-5" />
+  <img src="assets/images/huella-gato.png" class="huella huella-floating-6" />
+
+  <!-- contenido dinámico por rutas -->
+  <router-outlet></router-outlet>
+</div>
+<app-footer-admin *ngIf="rol === 'admin'"></app-footer-admin>

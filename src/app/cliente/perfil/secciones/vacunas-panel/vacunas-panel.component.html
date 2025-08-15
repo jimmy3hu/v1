@@ -1,0 +1,73 @@
+<div *ngFor="let mascota of mascotas" class="mascota-panel">
+  <!-- 🐶 Encabezado con foto y nombre -->
+  <div class="mascota-header">
+    <img *ngIf="mascota.fotoUrl" [src]="mascota.fotoUrl" alt="{{ mascota.nombre }}" class="mascota-foto" />
+    <h3>{{ mascota.nombre }}</h3>
+  </div>
+
+  <!-- 💉 Contenido de vacunas -->
+  <div class="vacunas-contenido">
+    <ng-container *ngIf="tieneVacunas(mascota); else estadoVacio">
+      <ul class="vacunas-lista">
+        <li *ngFor="let vacuna of mascota.vacunas">
+          <strong>{{ vacuna.nombre }}</strong> —
+          <span [class.aplicada]="vacuna.aplicada">
+            {{ vacuna.aplicada ? 'Aplicada' : 'Pendiente' }}
+          </span>
+          <small *ngIf="vacuna.observaciones">({{ vacuna.observaciones }})</small>
+          <small *ngIf="vacuna.origen === 'sistema'"> (Sugerida por el sistema) </small>
+          <button *ngIf="!vacuna.aplicada" class="boton-accion" (click)="marcarComoAplicada(mascota, vacuna)">
+          ✔ Marcar como aplicada
+</button>
+        </li>
+      </ul>
+    </ng-container>
+
+    <!-- 🐾 Estado vacío emocional -->
+    <ng-template #estadoVacio>
+      <div class="estado-vacio">
+        🐾 Aún no hay vacunas registrados para <strong>{{ mascota.nombre }}</strong>.<br />
+        Puedes solicitarlos desde el servicio clínico o subir resultados manualmente.
+      </div>
+    </ng-template>
+
+    <!-- ➕ Botón para agregar nueva vacuna -->
+    <button class="boton-agregar" (click)="abrirFormulario(mascota)">➕ Agregar vacuna</button>
+
+    <!-- 📄 Formulario flotante con datalist -->
+    <div *ngIf="mascotaMostrandoFormulario === mascota.id" class="formulario-vacuna w-50">
+      <div class="form-row">
+        <label for="nombreVacuna">Nombre de la vacuna</label>
+        <input
+          id="nombreVacuna"
+          list="vacunas-sugeridas"
+          [(ngModel)]="nuevaVacuna.nombre"
+          placeholder="Ej. Rabia, Parvovirus..."
+          class="input-vacuna"
+        />
+        <datalist id="vacunas-sugeridas">
+          <option *ngFor="let vacuna of vacunasSugeridas" [value]="vacuna">{{ vacuna }}</option>
+        </datalist>
+      </div>
+
+      <div class="form-row">
+        <label for="fechaVacuna">Fecha</label>
+        <input id="fechaVacuna" type="date" [(ngModel)]="nuevaVacuna.fecha" />
+      </div>
+
+      <div class="form-row">
+        <label for="observaciones">Observaciones</label>
+        <textarea id="observaciones" [(ngModel)]="nuevaVacuna.observaciones" placeholder="Observaciones"></textarea>
+      </div>
+
+      <div class="botones-formulario">
+        <button class="boton-accion"(click)="guardarVacuna(mascota)">Guardar</button>
+        <button class="boton-accion"(click)="cerrarFormulario()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+

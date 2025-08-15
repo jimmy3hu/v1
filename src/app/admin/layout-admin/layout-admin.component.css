@@ -1,0 +1,37 @@
+.seccion-principal {
+  position: relative;
+  overflow: hidden;
+}
+/* 🐾 Huellitas decorativas */
+.huella {
+  position: absolute;
+  width: 60px;
+  opacity: 0.25;
+  filter: grayscale(100%) brightness(0.6);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.3s ease;
+  animation: huellaFadeIn 1s ease-out;
+}
+
+.huella:hover {
+  transform: scale(1.2) rotate(10deg);
+}
+
+.huella-top-left { top: 20px; left: 20px; }
+.huella-top-right { top: 20px; right: 20px; }
+.huella-bottom-left { bottom: 20px; left: 20px; }
+.huella-bottom-right { bottom: 20px; right: 20px; }
+.huella-top-center { top: 20px; left: 50%; transform: translateX(-50%); }
+
+.huella-floating-1 { top: 100px; left: 10%; animation: flotar 6s ease-in-out infinite; }
+.huella-floating-2 { top: 200px; right: 15%; animation: flotar 5s ease-in-out infinite; }
+.huella-floating-3 { bottom: 150px; left: 25%; animation: flotar 7s ease-in-out infinite; }
+.huella-floating-4 { bottom: 100px; right: 20%; animation: flotar 6s ease-in-out infinite; }
+.huella-floating-5 { top: 300px; left: 40%; animation: flotar 5s ease-in-out infinite; }
+.huella-floating-6 { bottom: 250px; right: 30%; animation: flotar 7s ease-in-out infinite; }
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(10deg); }
+}

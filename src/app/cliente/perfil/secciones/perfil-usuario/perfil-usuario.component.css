@@ -1,0 +1,225 @@
+:root {
+  --color-primario: #4DB6AC;
+  --color-secundario: #455A64;
+  --color-acento: #6FAF8F;
+  --color-alerta: #D77C7C;
+  --color-fondo: #E3F6F5;
+  --color-texto: #333;
+}
+
+/* 🧩 Contenedor principal */
+.perfil-usuario.estilo-formulario,
+.perfil-usuario-edicion.estilo-formulario {
+  background-color: var(--color-fondo);
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  font-family: 'Inter', sans-serif;
+  color: var(--color-texto);
+  max-width: 960px;
+  margin: auto;
+  position: relative;
+}
+
+/* 🎯 Encabezado */
+.encabezado-perfil {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.titulo-perfil {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--color-secundario);
+}
+
+.subtitulo-perfil {
+  font-size: 1rem;
+  color: #555;
+  margin-top: 0.5rem;
+}
+
+/* 🧾 Layout horizontal */
+.formulario-visual {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.campos-formulario {
+  flex: 1 1 60%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.foto-perfil-lateral {
+  flex: 1 1 30%;
+  text-align: center;
+}
+
+/* 🖼️ Contenedor cuadrado para la foto */
+.contenedor-foto {
+  width: 160px;
+  height: 160px;
+  background-color: #f0f0f0;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  margin: 0 auto;
+  margin-top: 0.5rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 🖼️ Imagen dentro del contenedor cuadrado */
+.imagen-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* 📸 Botón subir foto con SVG embebido */
+.btn-subir-foto {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--color-primario);
+  color: white;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-subir-foto:hover {
+  background-color: #6FAF8F;
+}
+
+.icono-camara {
+  width: 20px;
+  height: 20px;
+  fill: white;
+}
+
+/* 🧠 Campo visual */
+.campo {
+  display: flex;
+  flex-direction: column;
+}
+
+.campo label {
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.valor-campo {
+  display: inline-block;
+  margin-top: 0.1rem;
+}
+
+/* 🌫️ Valor vacío */
+.vacio {
+  color: #999;
+  font-style: italic;
+}
+
+/* ✏️ Botones */
+.acciones-formulario,
+.acciones-perfil {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.btn-editar,
+.btn-guardar,
+.btn-cancelar {
+  background-color: var(--color-primario);
+  color: white;
+  border: none;
+  padding: 0.7rem 1.4rem;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-editar:hover,
+.btn-guardar:hover,
+.btn-cancelar:hover {
+  background-color: #6FAF8F;
+  transform: scale(1.03);
+}
+
+/* 🐰 Conejito emocional */
+.conejito-acompañante {
+  position: absolute;
+  bottom: 80px;
+  right: 400px;
+  text-align: center;
+  z-index: 10;
+  transition: all 0.3s ease;
+}
+
+.conejito-acompañante img {
+  width: 240px;
+  transition: transform 0.3s ease;
+}
+
+.conejito-acompañante img.saltar {
+  animation: saltar 1.2s infinite ease-in-out;
+}
+
+@keyframes saltar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+  .formulario-visual {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .campos-formulario,
+  .foto-perfil-lateral {
+    width: 100%;
+  }
+
+  .contenedor-foto {
+    margin-top: 1rem;
+  }
+
+  .conejito-acompañante {
+    bottom: 20px;
+    right: 12px;
+  }
+
+  .conejito-acompañante img {
+    width: 180px;
+  }
+}
+
+/* 📦 Desplazamiento del formulario */
+.desplazar-formulario {
+  transform: translateX(-300px);
+  transition: transform 0.3s ease;
+}
+
+
+
+

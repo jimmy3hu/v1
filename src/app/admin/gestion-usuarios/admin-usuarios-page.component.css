@@ -1,0 +1,20 @@
+.input-error {
+  border-color: #e74c3c;
+  background-color: #fceae9;
+}
+
+.error-msg {
+  color: #e74c3c;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.notificaciones li.nueva {
+  border-left: 4px solid #3498db;
+}
+
+.notificaciones li.leido {
+  opacity: 0.6;
+  text-decoration: line-through;
+  border-left: 4px solid #95a5a6;
+}

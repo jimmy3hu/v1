@@ -1,0 +1,18 @@
+.perfil-admin-container {
+  padding: 2rem;
+  background-color: #f9f9fc;
+  border-radius: 12px;
+}
+
+.badge-admin {
+  background-color: #4a90e2;
+  color: white;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+.leido {
+  opacity: 0.6;
+}
+

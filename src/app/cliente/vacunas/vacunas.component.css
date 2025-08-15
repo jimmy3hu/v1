@@ -1,0 +1,110 @@
+:root {
+  --color-primario: #4DB6AC;
+  --color-secundario: #455A64;
+  --color-acento: #6FAF8F;
+  --color-alerta: #D77C7C;
+  --color-fondo: #E3F6F5;
+}
+
+
+.blog-vacunas {
+  background-color: var(--color-fondo);
+  padding: 3rem 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+}
+
+
+.blog-vacunas h2,
+.titulo-blog {
+  color: var(--color-secundario);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+
+.blog-vacunas p,
+.descripcion-blog {
+  color: black;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+
+.btn-acento {
+  background-color: var(--color-acento);
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.btn-acento:hover {
+  background-color: var(--color-primario);
+}
+
+.vacuna-img {
+  max-width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.huellitas-deco {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+  justify-content: center;
+}
+
+.huella {
+  width: 30px;
+  height: 30px;
+  background: url('/assets/huella.svg') no-repeat center;
+  background-size: contain;
+  animation: saltito 1.5s infinite ease-in-out;
+}
+
+.huella:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.huella:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+@keyframes saltito {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@media (min-width: 768px) {
+  .vacuna-img {
+    max-width: 500px;
+  }
+}
+
+@media (min-width: 992px) {
+  .vacuna-img {
+    max-width: 600px;
+  }
+}
+.img-chica {
+  max-width: 280px;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+  border: 2px solid var(--color-fondo);
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+

@@ -1,0 +1,83 @@
+<section class="bienestar-emocional py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <!-- Imagen emocional -->
+      <div class="col-md-6 text-center mb-4 mb-md-0">
+        <img 
+          src="assets/images/bienestar-mascotas.png" 
+          alt="Conejo, perro y gato juntos con corazones" 
+          class="img-fluid img-bienestar rounded shadow-sm"
+        />
+      </div>
+
+      <!-- Texto emocional -->
+      <div class="col-md-6">
+        <h2 class="titulo-bienestar mb-3">Bienestar emocional en mascotas</h2>
+        <p class="descripcion-bienestar">
+          Cómo detectar estrés o ansiedad en tu mascota y qué hacer para ayudarla.
+        </p>
+
+        <ul class="lista-bienestar ps-3">
+          <li>🐾 Cambios en el apetito o sueño</li>
+          <li>🐾 Comportamientos repetitivos o destructivos</li>
+          <li>🐾 Aislamiento o hiperactividad repentina</li>
+          <li>🐾 Vocalizaciones excesivas (ladridos, maullidos)</li>
+        </ul>
+
+        <p class="mt-3">
+          En <strong>AmigoVet</strong>, te ayudamos a entender las señales emocionales de tu mascota y a crear un entorno seguro, tranquilo y amoroso.
+        </p>
+      </div>
+    </div>
+
+    <!-- Tarjetas emocionales -->
+    <div class="tarjetas-emocionales mt-5">
+      <h3 class="h4 text-center mb-4">¿Cómo se siente tu mascota hoy?</h3>
+      <div class="row justify-content-center">
+        <!-- Tarjeta: Felicidad -->
+        <div class="col-md-4 mb-4 tarjeta-emocion">
+          <div class="card-emocion feliz text-center p-3 rounded shadow-sm" (click)="seleccionarEmocion('feliz')">
+            <img src="assets/images/emocion-feliz.png" alt="Mascota feliz" class="img-emocion mb-2" />
+            <h4>Felicidad</h4>
+            <p>Juega, come bien, se acerca con confianza y descansa tranquilo.</p>
+          </div>
+        </div>
+
+        <!-- Tarjeta: Estrés -->
+        <div class="col-md-4 mb-4 tarjeta-emocion">
+          <div class="card-emocion estres text-center p-3 rounded shadow-sm" (click)="seleccionarEmocion('estres')">
+            <img src="assets/images/emocion-estres.png" alt="Mascota estresada" class="img-emocion mb-2" />
+            <h4>Estrés</h4>
+            <p>Se esconde, jadea, destruye objetos o vocaliza en exceso.</p>
+          </div>
+        </div>
+
+        <!-- Tarjeta: Miedo -->
+        <div class="col-md-4 mb-4 tarjeta-emocion">
+          <div class="card-emocion miedo text-center p-3 rounded shadow-sm" (click)="seleccionarEmocion('miedo')">
+            <img src="assets/images/emocion-miedo.png" alt="Mascota con miedo" class="img-emocion mb-2" />
+            <h4>Miedo</h4>
+            <p>Tiembla, evita contacto, se orina o muestra agresividad defensiva.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mensaje emocional -->
+    <div *ngIf="emocionSeleccionada" class="alert alert-info text-center mt-4">
+      <strong>Has seleccionado: {{ emocionSeleccionada | titlecase }}</strong><br />
+      Vamos a ayudarte a entender mejor esta emoción.
+    </div>
+
+    <!-- Test emocional embebido -->
+    <div class="test-emocional py-5" #testEmocional>
+      <app-test-emocional [emocion]="emocionSeleccionada"></app-test-emocional>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+

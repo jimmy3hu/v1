@@ -1,0 +1,36 @@
+<section class="test-emocional container py-5">
+  <h2 class="titulo-test text-center mb-4">Test emocional: ¿cómo se siente tu mascota?</h2>
+
+  <form (ngSubmit)="evaluarEstado()" #testForm="ngForm">
+    <div class="pregunta" *ngFor="let pregunta of preguntas; let i = index">
+      <p class="pregunta-texto"><strong>{{ pregunta.texto }}</strong></p>
+
+      <div class="form-check" *ngFor="let opcion of pregunta.opciones; let j = index">
+        <input
+          type="radio"
+          [id]="'pregunta' + i + '-opcion' + j"
+          [name]="'pregunta' + i"
+          [value]="opcion.valor"
+          [(ngModel)]="respuestas[i]"
+          class="form-check-input"
+          required
+        />
+        <label
+          class="form-check-label"
+          [for]="'pregunta' + i + '-opcion' + j"
+        >
+          {{ opcion.texto }}
+        </label>
+      </div>
+    </div>
+
+    <button type="submit" class="btn-acento mt-4">Ver resultado</button>
+  </form>
+
+  <div *ngIf="resultado" class="resultado-test mt-5 p-4 rounded">
+    <h4 class="resultado-titulo">{{ resultado.titulo }}</h4>
+    <p class="resultado-descripcion">{{ resultado.descripcion }}</p>
+  </div>
+</section>
+
+

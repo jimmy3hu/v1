@@ -1,0 +1,124 @@
+<!-- 👤 Vista solo lectura -->
+<section class="perfil-usuario estilo-formulario desplazar-formulario" *ngIf="usuario && !modoEdicion">
+  <header class="encabezado-perfil">
+    <p class="subtitulo-perfil">Estos son tus datos personales registrados en AmigoVet.</p>
+  </header>
+
+  <div class="formulario-visual">
+    <div class="campos-formulario">
+      <div class="campo"><label>Nombre completo: </label><span [ngClass]="{ 'vacio': !usuario.nombre }">{{ usuario.nombre || 'No registrado' }}</span></div>
+      <div class="campo"><label>Correo electrónico: </label><span [ngClass]="{ 'vacio': !usuario.correo }">{{ usuario.correo || 'No registrado' }}</span></div>
+      <div class="campo"><label>Número de teléfono: </label><span [ngClass]="{ 'vacio': !usuario.telefono }">{{ usuario.telefono || 'No registrado' }}</span></div>
+      <div class="campo"><label>Dirección: </label><span [ngClass]="{ 'vacio': !usuario.direccion }">{{ usuario.direccion || 'No registrada' }}</span></div>
+      <div class="campo"><label>Fecha de nacimiento: </label><span [ngClass]="{ 'vacio': !usuario.fechaNacimiento }">{{ usuario.fechaNacimiento || 'No registrada' }}</span></div>
+      <div class="campo"><label>DNI / Documento: </label><span [ngClass]="{ 'vacio': !usuario.dni }">{{ usuario.dni || 'No registrado' }}</span></div>
+      <div class="campo"><label>Estado civil: </label><span [ngClass]="{ 'vacio': !usuario.estadoCivil }">{{ usuario.estadoCivil || 'No registrado' }}</span></div>
+    </div>
+
+    <div class="foto-perfil-lateral">
+      <div class="contenedor-foto">
+        <img
+          [src]="usuario.fotoUrl || 'assets/img/foto-perfil-default.svg'"
+          alt=""
+          class="imagen-preview sombra-suave"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="acciones-formulario" style="margin-bottom: 3rem;">
+    <button type="button" class="btn-editar suave" (click)="onEditar()">✏️ Editar información</button>
+  </div>
+</section>
+
+<!-- 📝 Vista editable -->
+<section class="perfil-usuario-edicion estilo-formulario desplazar-formulario" *ngIf="usuario && modoEdicion">
+  <header class="encabezado-perfil" style="margin-top: 2rem;">
+    <h2 class="titulo-perfil">📝 Editar Información</h2>
+    <p class="subtitulo-perfil">Actualiza tus datos para que podamos ayudarte mejor.</p>
+  </header>
+
+  <form [formGroup]="perfilForm" (ngSubmit)="onGuardar()" class="formulario-edicion">
+    <div class="formulario-visual">
+      <div class="campos-formulario">
+        <div class="campo"><label>Nombre completo: </label><input formControlName="nombre" type="text" autocomplete="name" /></div>
+        <div class="campo"><label>Correo electrónico: </label><input formControlName="correo" type="email" autocomplete="email" /></div>
+        <div class="campo"><label>Número de teléfono: </label><input formControlName="telefono" type="text" autocomplete="tel" /></div>
+        <div class="campo"><label>Dirección: </label><input formControlName="direccion" type="text" autocomplete="street-address" /></div>
+        <div class="campo"><label>Fecha de nacimiento: </label><input formControlName="fechaNacimiento" type="date" /></div>
+        <div class="campo"><label>DNI / Documento: </label><input formControlName="dni" type="text" autocomplete="off" /></div>
+        <div class="campo">
+          <label>Estado civil: </label>
+          <select formControlName="estadoCivil">
+            <option value="">Seleccionar</option>
+            <option value="Soltero">Soltero</option>
+            <option value="Casado">Casado</option>
+            <option value="Divorciado">Divorciado</option>
+            <option value="Viudo">Viudo</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="foto-perfil-lateral" (mouseenter)="hoverFoto = true" (mouseleave)="hoverFoto = false">
+        <div class="contenedor-foto">
+          <img
+            [src]="perfilForm.value.fotoPerfil || 'assets/img/foto-perfil-default.svg'"
+            alt=""
+            class="imagen-preview sombra-suave"
+          />
+          <button *ngIf="hoverFoto" type="button" class="btn-subir-foto" (click)="subirFoto()">
+            <svg class="icono-camara" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 8.5C9.79 8.5 8 10.29 8 12.5C8 14.71 9.79 16.5 12 16.5C14.21 16.5 16 14.71 16 12.5C16 10.29 14.21 8.5 12 8.5ZM4 7H6.17L7.59 5.59C7.84 5.34 8.21 5.2 8.59 5.2H15.41C15.79 5.2 16.16 5.34 16.41 5.59L17.83 7H20C21.1 7 22 7.9 22 9V19C22 20.1 21.1 21 20 21H4C2.9 21 2 20.1 2 19V9C2 7.9 2.9 7 4 7ZM12 18C9.24 18 7 15.76 7 13C7 10.24 9.24 8 12 8C14.76 8 17 10.24 17 13C17 15.76 14.76 18 12 18Z"/>
+            </svg>
+          </button>
+        </div>
+        <input type="file" (change)="onFotoSeleccionada($event)" hidden #inputFoto />
+      </div>
+    </div>
+
+    <div class="acciones-formulario" style="margin-bottom: 3rem;">
+      <button type="submit" class="btn-guardar suave">💾 Guardar cambios</button>
+      <button type="button" (click)="onCancelar()" class="btn-cancelar suave">❌ Cancelar</button>
+    </div>
+  </form>
+</section>
+
+<!-- 🐰 Conejito emocional -->
+<div *ngIf="usuario && perfilForm" class="conejito-acompañante">
+  <img src="assets/images/conejito.png"
+       [class.saltar]="conejitoSaltarin"
+       alt="Conejito acompañante" />
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

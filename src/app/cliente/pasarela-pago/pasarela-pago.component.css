@@ -1,0 +1,83 @@
+:root {
+  --color-primario: #4DB6AC;
+  --color-secundario: #455A64;
+  --color-acento: #6FAF8F;
+  --color-fondo: #E3F6F5;
+}
+
+/* 🧱 Asegura que el main respire y no rompa el layout */
+.pasarela-wrapper {
+  min-height: calc(100vh - 200px); /* ajusta según el alto del header + footer */
+}
+
+/* 🧾 Título */
+.titulo-pasarela {
+  font-weight: bold;
+  color: var(--color-primario);
+}
+
+/* 📋 Tabla */
+.tabla-pasarela {
+  background-color: #fff;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.tabla-pasarela th {
+  background-color: var(--color-fondo);
+  color: var(--color-secundario);
+  font-weight: 600;
+}
+
+.tabla-pasarela td {
+  vertical-align: middle;
+}
+
+/* 💰 Total */
+.text-total {
+  color: var(--color-acento);
+}
+
+
+
+/* 🐾 Carrito vacío */
+.carrito-vacio-wrapper {
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carrito-vacio {
+  font-style: italic;
+  color: #999;
+  font-size: 1.1rem;
+}
+.toast-pago {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background-color: #198754; /* verde éxito */
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  font-weight: 500;
+  font-size: 1rem;
+  z-index: 9999;
+  animation: fadeInToast 0.3s ease-in-out;
+  display: flex;
+  align-items: center;
+}
+
+@keyframes fadeInToast {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+

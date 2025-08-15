@@ -1,0 +1,59 @@
+.myTables {
+  padding-top: 40px;
+  padding-bottom: 20px;
+  background-color: #fefefe;
+  border-radius: 8px;
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.05);
+}
+.servicio-card {
+  border-radius: 12px;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.servicio-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.servicio-img {
+  height: 270px;
+  object-fit: cover;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+.card-title {
+  color: var(--color-secundario);
+  font-weight: 600;
+}
+
+.btn-accion, .btn-alerta, .btn-agregar, .btn-secundario {
+  font-size: 0.9rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.btn-accion {
+  background-color: var(--color-acento);
+  color: white;
+  border: none;
+}
+
+.btn-alerta {
+  background-color: var(--color-alerta);
+  color: white;
+  border: none;
+}
+
+.btn-agregar {
+  background-color: var(--color-secundario);
+  color: white;
+  border: none;
+}
+
+.btn-secundario {
+  background-color: #ccc;
+  color: #333;
+}
+

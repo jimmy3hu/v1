@@ -1,0 +1,266 @@
+:root {
+  --color-primario: #4DB6AC;
+  --color-secundario: #455A64;
+  --color-acento: #6FAF8F;
+  --color-alerta: #D77C7C;
+  --color-fondo: #E3F6F5;
+}
+
+body {
+  background-color: var(--color-fondo);
+  font-family: 'Segoe UI', 'Roboto', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Título */
+.titulo-formulario {
+  color: var(--color-secundario);
+  font-weight: 600;
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+/* Formulario */
+.formulario-cita {
+  background-color: transparent;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.campo-formulario {
+  max-width: 500px;
+}
+
+.form-label {
+  color: var(--color-secundario);
+  font-weight: 500;
+}
+
+.form-control {
+  border: 1px solid var(--color-primario);
+  border-radius: 8px;
+}
+
+/* Solo capitaliza el campo de nombre */
+.campo-nombre {
+  text-transform: capitalize;
+}
+
+.form-control:focus {
+  border-color: var(--color-acento);
+  box-shadow: 0 0 0 0.2rem rgba(111, 175, 143, 0.25);
+}
+
+/* Mensaje de error */
+.mensaje-error {
+  color: var(--color-alerta);
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+/* Botón con animación */
+.btn-success.loading {
+  animation: pulse 1.2s infinite;
+  background-color: var(--color-acento);
+  border-color: var(--color-acento);
+  cursor: not-allowed;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Gatito decorativo animado junto al formulario */
+.gatito-decorativo {
+  flex-shrink: 0;
+  margin-left: 1rem;
+  margin-top: 2rem;
+  position: relative;
+  text-align: center;
+}
+
+.gatito-decorativo img {
+  width: 260px;
+  height: auto;
+  animation: saltar 1.5s infinite ease-in-out;
+  transition: transform 0.3s ease;
+}
+
+.gatito-decorativo img:hover {
+  transform: scale(1.05) rotate(-2deg);
+}
+
+/* Burbuja de pensamiento */
+.burbuja-texto {
+  background-color: #f0f8ff;
+  color: var(--color-secundario);
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+  display: inline-block;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: relative;
+  animation: aparecer 1s ease-in-out;
+}
+
+.burbuja-texto::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 20px;
+  width: 0;
+  height: 0;
+  border: 10px solid transparent;
+  border-top-color: #f0f8ff;
+}
+
+/* Overlay de carga */
+.overlay-carga {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(227, 246, 245, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.5s ease-in-out;
+  border-radius: 12px;
+  z-index: 10;
+  text-align: center;
+  padding: 1rem;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Gatito estático en overlay */
+.gatito1 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.gatito1 img,
+.gatito-estatico {
+  width: 80px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+  transition: transform 0.3s ease;
+}
+
+.gatito1 img:hover,
+.gatito-estatico:hover {
+  transform: scale(1.05) rotate(-1deg);
+}
+
+/* Animaciones */
+@keyframes saltar {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .contenedor-formulario {
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+  }
+
+  .formulario-cita {
+    padding: 1rem;
+    width: 100%;
+  }
+
+  .titulo-formulario,
+  .contenedor-subtexto {
+    margin-left: 0;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .gatito-decorativo {
+    margin-top: 2rem;
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .gatito-decorativo img {
+    width: 180px;
+  }
+
+  .burbuja-texto {
+    font-size: 0.85rem;
+    padding: 8px 12px;
+    margin-top: 0.5rem;
+  }
+
+  .gatito1 {
+    flex-direction: column;
+    margin-top: 1rem;
+  }
+
+  .gatito1 img,
+  .gatito-estatico {
+    width: 60px;
+  }
+}
+.espacio-emocional {
+  margin-top: 4rem;
+  padding: 1rem;
+  background-color: #f0f8ff;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+
+
+
+
+

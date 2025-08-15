@@ -1,0 +1,28 @@
+<div class="container servicios-container mt-5 mb-5">
+  <h1 class="titulo-servicios mb-4 text-center">🐾 Nuestros Servicios</h1>
+
+
+
+  <!-- Grid de tarjetas -->
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    <div class="col" *ngFor="let servicio of servicios; trackBy: trackById">
+      <div class="card h-100 shadow-sm servicio-card">
+        <img [src]="servicio.imagen || 'assets/servicios/default.jpg'" class="card-img-top servicio-img" alt="{{ servicio.nombre }}" />
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">{{ servicio.nombre }}</h5>
+          <p class="card-text">{{ servicio.descripcion }}</p>
+          <p class="card-text"><strong>Precio:</strong> S/ {{ servicio.precio }}</p>
+          <p class="card-text"><strong>Duración:</strong> {{ servicio.duracion }} min</p>
+          <div class="mt-auto d-flex justify-content-center gap-2">
+            <button class="btn btn-accion" (click)="verServicio(servicio.id)">Ver</button>
+            <button class="btn btn-accion" (click)="registrarCita(servicio.id)">Registrar</button>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+

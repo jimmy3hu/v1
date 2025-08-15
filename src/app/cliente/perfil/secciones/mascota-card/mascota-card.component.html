@@ -1,0 +1,138 @@
+<ng-container *ngIf="mascota; else sinMascota">
+  <article class="mascota-card" role="region" aria-label="Ficha de mascota">
+    <header class="encabezado">
+      <img
+        [src]="mascota.fotoUrl || 'assets/img/foto-default.svg'"
+        [alt]="'Foto de ' + mascota.nombre"
+        class="foto-grande"
+      />
+      <h2 class="nombre">{{ mascota.nombre }}</h2>
+
+      <!-- Botón de edición solo para admin -->
+      <button *ngIf="esAdmin" (click)="activarEdicion()" class="btn-editar" aria-label="Editar mascota">
+        ✏️ Editar
+      </button>
+    </header>
+
+    <!-- Mensaje emocional -->
+    <p class="mensaje-edicion" *ngIf="modoEdicion">
+      Estás editando los datos de <strong>{{ mascota.nombre }}</strong>. Podés cancelar en cualquier momento.
+    </p>
+
+    <!-- Vista normal -->
+    <ng-container *ngIf="!modoEdicion">
+      <section class="info">
+        <ul>
+          <li><strong>Especie:</strong> {{ mascota.especie }}</li>
+          <li><strong>Raza:</strong> {{ mascota.raza || '—' }}</li>
+          <li><strong>Sexo:</strong> {{ mascota.sexo }}</li>
+          <li><strong>Edad:</strong> {{ mascota.edad ?? '—' }} años</li>
+          <li><strong>Peso:</strong> {{ mascota.peso ?? '—' }} kg</li>
+        </ul>
+      </section>
+
+      <!-- Vacunas -->
+      <section *ngIf="mascota.vacunas?.length" class="seccion">
+        <h4>💉 Vacunas</h4>
+        <ul>
+          <li *ngFor="let vacuna of mascota.vacunas">
+            {{ vacuna.nombre }} - {{ vacuna.fecha | date:'mediumDate' }} -
+            <span [ngClass]="vacuna.aplicada ? 'aplicada' : 'pendiente'">
+              {{ vacuna.aplicada ? '✅ Aplicada' : '⏳ Pendiente' }}
+            </span>
+            <span *ngIf="vacuna.origen === 'sistema'">🤖</span>
+            <span *ngIf="vacuna.origen === 'manual'">✍️</span>
+            <span *ngIf="vacuna.observaciones">📝 {{ vacuna.observaciones }}</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Tratamientos -->
+      <section *ngIf="mascota.tratamientos?.length" class="seccion">
+        <h4>🩺 Tratamientos</h4>
+        <ul>
+          <li *ngFor="let t of mascota.tratamientos">
+            {{ t.nombre }} ({{ t.fechaInicio | date:'mediumDate' }})
+          </li>
+        </ul>
+      </section>
+
+      <!-- Exámenes -->
+      <section *ngIf="mascota.examenes?.length" class="seccion">
+        <h4>🔬 Exámenes</h4>
+        <ul>
+          <li *ngFor="let e of mascota.examenes">
+            {{ e.tipo }} - {{ e.fecha | date:'mediumDate' }}
+          </li>
+        </ul>
+      </section>
+
+      <!-- Cirugías -->
+      <section *ngIf="mascota.cirugias?.length" class="seccion">
+        <h4>🩻 Cirugías</h4>
+        <ul>
+          <li *ngFor="let c of mascota.cirugias">
+            {{ c.nombre }} - {{ c.fecha | date:'mediumDate' }}
+          </li>
+        </ul>
+      </section>
+    </ng-container>
+
+    <!-- Modo edición -->
+    <section *ngIf="modoEdicion" class="formulario-edicion">
+      <form (ngSubmit)="guardarCambios()" class="formulario-grid">
+        <div class="columna">
+          <label>
+            Nombre:
+            <input [(ngModel)]="mascota.nombre" name="nombre" required [class.invalido]="!mascota.nombre" />
+          </label>
+
+          <label>
+            Especie:
+            <input [(ngModel)]="mascota.especie" name="especie" required [class.invalido]="!mascota.especie" />
+          </label>
+
+          <label>
+            Raza:
+            <input [(ngModel)]="mascota.raza" name="raza" />
+          </label>
+        </div>
+
+        <div class="columna">
+          <label>
+            Sexo:
+            <select [(ngModel)]="mascota.sexo" name="sexo">
+              <option value="Macho">Macho</option>
+              <option value="Hembra">Hembra</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </label>
+
+          <label>
+            Edad (años):
+            <input type="number" [(ngModel)]="mascota.edad" name="edad" min="0" />
+          </label>
+
+          <label>
+            Peso (kg):
+            <input type="number" [(ngModel)]="mascota.peso" name="peso" min="0" step="0.1" />
+          </label>
+        </div>
+
+        <div class="botones">
+          <button type="submit">💾 Guardar</button>
+          <button type="button" (click)="cancelarEdicion()">❌ Cancelar</button>
+        </div>
+      </form>
+    </section>
+  </article>
+</ng-container>
+
+<ng-template #sinMascota>
+  <p class="mensaje-vacio">No hay mascota seleccionada.</p>
+</ng-template>
+
+
+
+
+

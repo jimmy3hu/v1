@@ -1,0 +1,109 @@
+<section class="mascotas-list-container">
+  <ng-container *ngIf="mascotasSeguras.length > 0; else sinMascotas">
+    <div *ngFor="let mascota of mascotasSeguras" class="mascota-card">
+      
+      <!-- Acciones -->
+      <div class="acciones-card">
+        <button
+          class="boton-editar"
+          (click)="editarMascota(mascota)"
+          aria-label="Editar mascota"
+        >
+          ✏️ Editar
+        </button>
+      </div>
+
+      <!-- Encabezado con foto y nombre -->
+      <header class="encabezado">
+        <div class="foto-grande">
+          <img
+            [src]="mascota.fotoUrl|| 'assets/img/foto-default.svg'"
+            [alt]="'Foto de ' + mascota.nombre"
+            class="foto-grande-img"
+            #fotoMascota
+          />
+        </div>
+        <h2 class="nombre">{{ mascota.nombre }}</h2>
+      </header>
+
+      <!-- Datos generales -->
+      <section class="info">
+        <ul>
+          <li><strong>Especie:</strong> {{ mascota.especie || 'No especificada' }}</li>
+          <li><strong>Raza:</strong> {{ mascota.raza || 'No especificada' }}</li>
+          <li><strong>Sexo:</strong> {{ mascota.sexo || 'No especificado' }}</li>
+          <li><strong>Edad:</strong> {{ mascota.edad ?? '—' }} años</li>
+          <li><strong>Peso:</strong> {{ mascota.peso ?? '—' }} kg</li>
+        </ul>
+      </section>
+
+      <!-- Secciones clínicas -->
+      <section *ngIf="mascota.vacunas?.length" class="seccion">
+        <h4>💉 Vacunas</h4>
+        <ul class="vacunas-lista">
+          <li *ngFor="let vacuna of mascota.vacunas" class="vacuna-item">
+            <div class="vacuna-nombre">
+              💉 <strong>{{ vacuna.nombre }}</strong>
+            </div>
+            <div class="vacuna-detalles">
+              <span>📅 {{ vacuna.fecha | date:'mediumDate' }}</span>
+              <span [class.aplicada]="vacuna.aplicada" [class.pendiente]="!vacuna.aplicada">
+                {{ vacuna.aplicada ? '✅ Aplicada' : '⏳ Pendiente' }}
+              </span>
+              <span *ngIf="vacuna.origen === 'manual'">✍️ Manual</span>
+              <span *ngIf="vacuna.origen === 'sistema'">🤖 Sugerida</span>
+            </div>
+            <div *ngIf="vacuna.observaciones" class="vacuna-observaciones">
+              📝 {{ vacuna.observaciones }}
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section *ngIf="mascota.tratamientos?.length" class="seccion">
+        <h4>🩺 Tratamientos</h4>
+        <ul>
+          <li *ngFor="let t of mascota.tratamientos">
+            {{ t.nombre }} ({{ t.fechaInicio | date:'mediumDate' }})
+          </li>
+        </ul>
+      </section>
+
+      <section *ngIf="mascota.examenes?.length" class="seccion">
+        <h4>🔬 Exámenes</h4>
+        <ul>
+          <li *ngFor="let e of mascota.examenes">
+            {{ e.tipo }} - {{ e.fecha | date:'mediumDate' }}
+          </li>
+        </ul>
+      </section>
+
+      <section *ngIf="mascota.cirugias?.length" class="seccion">
+        <h4>🩻 Cirugías</h4>
+        <ul>
+          <li *ngFor="let c of mascota.cirugias">
+            {{ c.nombre }} - {{ c.fecha | date:'mediumDate' }}
+          </li>
+        </ul>
+      </section>
+    </div>
+  </ng-container>
+
+  <!-- Estado vacío emocional -->
+  <ng-template #sinMascotas>
+    <div class="estado-vacio-mascotas">
+      <img src="assets/img/silueta-mascota.svg" alt="Sin mascotas" />
+      <h4>Aún no tienes mascotas registradas 🐾</h4>
+      <p>Completa el perfil de tu primera mascota justo abajo. ¡Estamos felices de conocerla!</p>
+    </div>
+  </ng-template>
+</section>
+
+
+
+
+
+
+
+
+

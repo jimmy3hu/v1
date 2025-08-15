@@ -1,0 +1,121 @@
+<nav class="navbar navbar-expand-lg bg-dark navbar-dark position-relative">
+  <div class="container">
+    <!-- 🐾 Logo -->
+    <a class="navbar-brand d-flex align-items-center" routerLink="">
+      <img src="assets/images/logo.png" alt="Logo AmigoVet" class="logo-img me-2" />
+      <span class="brand-text"></span>
+    </a>
+
+    <!-- ☰ Botón responsive -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+      data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+      aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- 📂 Menú principal -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" routerLink="/cliente/home">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/cliente/nosotros">Quiénes somos</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/cliente/productos">Productos</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/cliente/servicios">Servicios</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/cliente/emergencia">Emergencia</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/cliente/contacto">Nuestros Locales</a></li>
+      </ul>
+
+      <!-- 🔍 Búsqueda -->
+      <form class="d-flex me-2" (submit)="buscarEnProductos($event)">
+        <input class="form-control me-2" type="search" placeholder="Buscar en productos"
+          [(ngModel)]="terminoBusqueda" name="terminoBusqueda" autocomplete="off" aria-label="Buscar" />
+        <button class="btn btn-outline-light me-2" type="submit">
+          <i class="bi bi-search"></i>
+        </button>
+      </form>
+
+      <!-- 👤 Login / Usuario activo -->
+      <ng-container *ngIf="!usuario; else usuarioActivo">
+        <button class="btn btn-outline-light me-2" type="button" routerLink="/login">
+          <i class="bi bi-person-fill me-1"></i> Login
+        </button>
+      </ng-container>
+
+      <ng-template #usuarioActivo>
+        <div class="btn-group me-2">
+          <button type="button" class="btn btn-outline-light dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-person-circle me-1"></i> {{ usuario?.nombre_completo }}
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" routerLink="/cliente/perfil">Mi perfil</a></li>
+            <li><hr class="dropdown-divider" /></li>
+            <li><a class="dropdown-item" (click)="cerrarSesion()">Cerrar sesión</a></li>
+          </ul>
+        </div>
+      </ng-template>
+
+      <!-- 🛒 Botón Carrito -->
+      <div class="position-relative me-2">
+        <button class="btn btn-outline-light position-relative" type="button" (click)="verCarrito()">
+          <i class="bi bi-cart3 me-1"></i> Carrito
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+            {{ totalItems }}
+            <span class="visually-hidden">productos en el carrito</span>
+          </span>
+        </button>
+
+        <!-- 🧺 Dropdown flotante del carrito -->
+        <div class="dropdown-carrito bg-white text-dark p-3 shadow rounded mt-2"
+            *ngIf="mostrarDropdown"
+            style="position: absolute; right: 0; top: 100%; z-index: 1050; width: 320px;">
+          <h6 class="mb-3 text-primary">🛒 Productos en tu carrito</h6>
+
+          <div *ngIf="carrito.length > 0; else vacio">
+            <div *ngFor="let item of carrito" class="mb-3">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <strong>{{ item.nombre }}</strong><br>
+                  <small class="text-muted">S/ {{ item.precio.toFixed(2) }} x {{ item.cantidad }}</small>
+                </div>
+                <div class="text-end fw-semibold">
+                  S/ {{ (item.precio * item.cantidad).toFixed(2) }}
+                  <div class="mt-1 d-flex justify-content-end gap-2">
+                    <button class="btn btn-sm btn-reducir" (click)="reducirCantidad(item.id)" title="Reducir cantidad">
+                      <i class="bi bi-dash-lg"></i>
+                    </button>
+                    <button class="btn btn-sm btn-aumentar" (click)="aumentarCantidad(item.id)" title="Aumentar cantidad">
+                      <i class="bi bi-plus-lg"></i>
+                    </button>
+                    <button class="btn btn-sm btn-eliminar" (click)="eliminarDelCarrito(item.id)" title="Eliminar del carrito">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </div>
+                  
+                </div>
+              </div>
+              <hr class="my-2" />
+            </div>
+
+            <div class="text-end fw-bold fs-6">
+              Total: <span class="text-success">{{ formattedTotal }}</span>
+            </div>
+
+            <!-- 💳 Botón Ir a pagar -->
+            <div class="text-end mt-3">
+              <button class="btn btn-success btn-sm" (click)="irAPasarela()" aria-label="Ir a pagar">
+                <i class="bi bi-credit-card me-1"></i> Ir a pagar
+              </button>
+            </div>
+          </div>
+
+          <ng-template #vacio>
+            <p class="text-muted">Tu carrito está vacío 🐾</p>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+
+

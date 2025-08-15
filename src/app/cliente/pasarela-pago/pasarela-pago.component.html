@@ -1,0 +1,57 @@
+<main class="pasarela-wrapper">
+  <div class="container mt-5 mb-5">
+    <h2 class="mb-4 titulo-pasarela">💳 Pasarela de pagos</h2>
+
+    <div *ngIf="carrito.length > 0; else vacio">
+      <table class="table tabla-pasarela table-bordered table-hover rounded">
+        <thead class="table-light">
+          <tr>
+            <th>Producto</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of carrito">
+            <td>{{ item.nombre }}</td>
+            <td>S/ {{ item.precio.toFixed(2) }}</td>
+            <td>{{ item.cantidad }}</td>
+            <td>S/ {{ (item.precio * item.cantidad).toFixed(2) }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="text-end fw-bold fs-5 mt-3">
+        Total a pagar: <span class="text-total">S/ {{ calcularTotal().toFixed(2) }}</span>
+      </div>
+
+      <div class="text-end text-muted mt-1">
+        <small>{{ carrito.length }} producto{{ carrito.length > 1 ? 's' : '' }} en el carrito</small>
+      </div>
+
+      <div class="text-end mt-4">
+        <button class="btn btn-confirmar" (click)="confirmarPago()">
+          <i class="bi bi-credit-card me-2"></i> Confirmar pago
+        </button>
+      </div>
+    </div>
+
+    <!-- ✅ Formulario de tarjeta integrado -->
+      <app-formulario-tarjeta></app-formulario-tarjeta>
+    </div>
+
+    <ng-template #vacio>
+      <div class="carrito-vacio-wrapper">
+        <p class="text-muted text-center carrito-vacio">Tu carrito está vacío 🐾</p>
+      </div>
+    </ng-template>
+
+  <!-- ✅ Toast emocional -->
+  <div *ngIf="mostrarToast" class="toast-pago">
+    <i class="bi bi-check-circle-fill me-2"></i> Tu pago ha sido procesado 🐾
+  </div>
+</main>
+
+
+

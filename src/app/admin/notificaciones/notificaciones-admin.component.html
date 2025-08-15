@@ -1,0 +1,22 @@
+<h2>🔔 Notificaciones</h2>
+
+<section>
+  <h3>Email Templates</h3>
+  <ul>
+    <li *ngFor="let email of templatesEmail">{{ email.nombre }}</li>
+  </ul>
+</section>
+
+<section>
+    <h3>Push Notifications</h3>
+  <ul>
+    <li *ngFor="let push of templatesPush">{{ push.titulo }}</li>
+  </ul>
+</section>
+
+<section>
+  <h3>WhatsApp Templates</h3>
+  <ul>
+    <li *ngFor="let wa of templatesWhatsapp">{{ wa.mensaje }}</li>
+  </ul>
+</section>

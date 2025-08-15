@@ -1,0 +1,252 @@
+:root {
+  --color-primario: #4CAF50;
+  --color-primario-hover: #45A049;
+  --color-secundario: #2E7D32;
+  --color-acento: #81C784;
+  --color-texto: #333;
+}
+
+/* Animación suave de entrada */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+:host {
+  display: block;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+/* Tarjeta individual de mascota */
+.mascota-card {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-left: 6px solid var(--color-acento);
+  max-width: 900px;
+  margin: 2rem auto;
+}
+
+.mascota-card:hover {
+  transform: scale(1.015);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+}
+
+/* Encabezado con foto y nombre */
+.encabezado {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.foto-grande {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--color-primario);
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.nombre {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--color-secundario);
+  margin: 0;
+}
+
+/* Lista de datos */
+.info ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem 0;
+}
+
+.info li {
+  margin-bottom: 0.4rem;
+  font-size: 1rem;
+  color: var(--color-texto);
+}
+
+.info strong {
+  color: var(--color-secundario);
+  font-weight: 500;
+}
+
+/* Layout horizontal para secciones clínicas */
+.contenido-horizontal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-top: 1rem;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+/* Bloques clínicos individuales */
+.bloque-clinico {
+  flex: 1 1 220px;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.05);
+  border-left: 4px solid var(--color-primario);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.bloque-clinico h4 {
+  font-size: 1.05rem;
+  margin-bottom: 0.6rem;
+  color: var(--color-primario);
+  font-weight: 600;
+}
+
+.bloque-clinico ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.bloque-clinico li {
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--color-texto);
+}
+
+/* Estados emocionales de vacunas */
+.aplicada {
+  color: green;
+  font-weight: 600;
+}
+
+.pendiente {
+  color: orange;
+  font-style: italic;
+}
+
+/* Formulario de edición */
+.formulario-edicion {
+  background-color: #f0f8ff;
+  background-repeat: repeat;
+  background-size: 100px;
+  padding: 2.5rem 3rem;
+  border-radius: 16px;
+  margin-top: 2rem;
+  animation: fadeIn 0.3s ease-in-out;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Título emocional */
+.titulo-formulario {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--color-primario);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+/* Layout horizontal real */
+.formulario-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+/* Columnas con ritmo */
+.columna {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Etiquetas e inputs */
+label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 500;
+  color: var(--color-secundario);
+  font-size: 0.95rem;
+}
+
+input,
+select {
+  padding: 0.6rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+  background-color: #fff;
+  transition: border-color 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--color-primario);
+  outline: none;
+}
+
+/* Campos inválidos */
+.invalido {
+  border-color: crimson;
+  background-color: #ffe6e6;
+}
+
+/* Botones con presencia emocional */
+.botones {
+  margin-top: 2.5rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+button {
+  padding: 0.7rem 1.4rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-size: 0.95rem;
+}
+
+button[type="submit"] {
+  background-color: var(--color-primario);
+  color: #fff;
+}
+
+button[type="submit"]:hover {
+  background-color: var(--color-primario-hover);
+}
+
+button[type="button"] {
+  background-color: #eee;
+  color: var(--color-texto);
+}
+
+button[type="button"]:hover {
+  background-color: #ddd;
+}
+
+/* Mensaje de vacío */
+.mensaje-vacio {
+  text-align: center;
+  font-size: 1.1rem;
+  color: #999;
+  margin-top: 2rem;
+  font-style: italic;
+}
+
+
+
+

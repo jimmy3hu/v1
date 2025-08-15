@@ -1,0 +1,69 @@
+:root {
+  --color-primario: #4DB6AC;
+  --color-secundario: #455A64;
+  --color-acento: #6FAF8F;
+  --color-alerta: #D77C7C;
+  --color-fondo: #E3F6F5;
+}
+
+.detalle-servicio {
+  background-color: var(--color-fondo);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}
+
+.titulo-seccion {
+  color: var(--color-secundario);
+  font-weight: 600;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.info-servicio p {
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.subtitulo {
+  color: var(--color-acento);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.card-veterinario {
+  display: flex;
+  align-items: center;
+  background-color: #E3F6F5;
+  border-left: 6px solid var(--color-acento);
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  margin-top: 50px;
+}
+
+.foto-veterinario {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: contain; 
+  background-color: #fff; 
+  margin-right: 1rem;
+}
+
+
+.datos-veterinario p {
+  margin: 3rem 0;
+  color: var(--color-secundario);
+  margin-bottom : 50px;
+}
+
+.alerta-servicio {
+  background-color: #fff0f0;
+  border-left: 6px solid var(--color-alerta);
+  padding: 1rem;
+  border-radius: 8px;
+  color: var(--color-alerta);
+}
+

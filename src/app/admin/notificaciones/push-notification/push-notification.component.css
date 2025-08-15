@@ -1,0 +1,188 @@
+:root {
+  --color-primario: #4DB6AC;
+  --color-secundario: #455A64;
+  --color-acento: #6FAF8F;
+  --color-alerta: #D77C7C;
+  --color-fondo: #E3F6F5;
+  --color-texto: #333;
+}
+
+/* 🌐 Base visual */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+/* 📦 Contenedor principal */
+main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main > .notificaciones-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 📌 Footer fijo abajo */
+footer {
+  margin-top: auto;
+  background-color: var(--color-secundario);
+  color: white;
+  text-align: center;
+  padding: 16px;
+  font-size: 14px;
+}
+
+/* 🧩 Wrapper de notificaciones */
+.notificaciones-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 24px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* 🧭 Título de sección */
+.notificaciones-wrapper h2 {
+  font-size: 24px;
+  margin-bottom: 24px;
+  color: var(--color-secundario);
+  border-bottom: 2px solid var(--color-acento);
+  padding-bottom: 6px;
+  text-align: center;
+}
+
+/* 🎯 Layout horizontal */
+.notificaciones-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  margin-top: 32px;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+/* 🧩 Panel individual (WhatsApp / Push) */
+.panel-canal {
+  flex: 1 1 480px;
+  background-color: #E3F6F5;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+/* 🧩 Título de panel */
+.panel-canal h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-primario);
+  margin-bottom: 8px;
+}
+
+/* 🧩 Campos dentro de recuadro blanco */
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: 500;
+  font-size: 15px;
+  margin-bottom: 4px;
+  color: var(--color-secundario);
+}
+
+.input-wrapper {
+  background-color: white;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.05);
+  margin-bottom: 16px;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  color: var(--color-texto);
+  background: transparent;
+  resize: none;
+  line-height: 1.4;
+}
+
+/* 🚀 Botón de envío */
+.boton-push {
+  background-color: var(--color-primario);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  align-self: flex-start;
+}
+
+.boton-push:hover {
+  background-color: var(--color-acento);
+}
+
+/* 🧩 Bloques de mensaje */
+.bloque-mensaje {
+  background-color: #f0f8ff;
+  padding: 12px;
+  border-left: 4px solid #90CAF9;
+  border-radius: 8px;
+}
+
+/* 🧩 Vista previa */
+.preview-push {
+  margin-top: 24px;
+  max-width: 400px;
+}
+
+.notificacion-preview {
+  background-color: #ffffff;
+  border: 2px dashed #90CAF9;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  font-size: 1rem;
+  color: #333;
+  white-space: pre-wrap;
+  word-break: break-word;
+  position: relative;
+  transition: all 0.3s ease-in-out;
+}
+
+.notificacion-preview::before {
+  content: '📢';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  font-size: 1.8rem;
+  opacity: 0.2;
+}
+
+.notificacion-preview strong {
+  display: block;
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+  color: #1976D2;
+}
+
+

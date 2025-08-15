@@ -1,0 +1,20 @@
+<div class="perfil-admin">
+  <h2>Perfil del Administrador</h2>
+
+  <!-- ✅ Botón con método corregido -->
+<button (click)="abrirCambioContrasena()">Cambiar contraseña</button>
+
+  <!-- ✅ Select con ngModel -->
+  <label for="rol">Rol:</label>
+  <select id="rol" [(ngModel)]="rolSeleccionado" class="form-control">
+    <option value="admin">Administrador</option>
+    <option value="cliente">Cliente</option>
+  </select>
+
+  <!-- ✅ Pipe 'date' corregido -->
+  <div class="log-info mt-3">
+    <p><strong>Última acción:</strong> {{ log.accion }}</p>
+    <p><strong>Fecha:</strong> {{ log.fecha | date:'medium' }}</p>
+    <p><strong>Usuario:</strong> {{ log.usuario }}</p>
+  </div>
+</div>

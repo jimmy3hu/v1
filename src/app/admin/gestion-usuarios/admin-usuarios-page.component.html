@@ -1,0 +1,48 @@
+<div class="admin-usuarios-container">
+  <h2>👥 Gestión de Usuarios</h2>
+
+  <section class="asignar-rol">
+    <h3>Asignar Rol</h3>
+
+    <div class="form-group">
+      <input
+        [(ngModel)]="emailUsuario"
+        placeholder="Correo del usuario"
+        required
+        [class.input-error]="emailUsuario.trim() === ''"
+      />
+      <select [(ngModel)]="nuevoRol">
+        <option value="usuario">Usuario</option>
+        <option value="admin">Administrador</option>
+      </select>
+      <button
+        (click)="asignarRol()"
+        [disabled]="emailUsuario.trim() === ''"
+      >
+        Asignar
+      </button>
+    </div>
+
+    <p *ngIf="emailUsuario.trim() === ''" class="error-msg">
+      ⚠️ El correo es obligatorio para asignar un rol.
+    </p>
+  </section>
+
+  <section class="notificaciones">
+    <h3>📩 Notificaciones</h3>
+    <ul>
+      <li
+        *ngFor="let notif of notificaciones"
+        [class.leido]="notif.leido"
+        [class.nueva]="!notif.leido"
+      >
+        <span>{{ notif.mensaje }}</span>
+        <button *ngIf="!notif.leido" (click)="marcarLeido(notif.id)">
+          Marcar como leído
+        </button>
+      </li>
+    </ul>
+  </section>
+</div>
+
+

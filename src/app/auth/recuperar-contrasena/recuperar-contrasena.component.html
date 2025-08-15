@@ -1,0 +1,36 @@
+<div class="recuperar-wrapper">
+  <div class="recuperar-content">
+    <h2>Recupera tu contraseña</h2>
+    <p>Ingresa tu correo y te enviaremos instrucciones 🐾</p>
+
+    <form class="recuperar-form" (ngSubmit)="enviarInstrucciones()" #f="ngForm">
+      <label for="email">Correo electrónico</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        [(ngModel)]="email"
+        required
+        placeholder="correo@amigovet.com"
+        (input)="ocultarError()"
+      />
+
+      <button type="submit" [disabled]="f.invalid" class="btn-enviar">
+        <i class="bi bi-envelope"></i> Enviar instrucciones
+      </button>
+
+      <div *ngIf="mensajeExito" class="mensaje-exito">
+        {{ mensajeExito }}
+      </div>
+    </form>
+
+    <app-toast-error
+      *ngIf="mostrarToastError"
+      [mensaje]="mensajeError"
+      (cerrar)="mostrarToastError = false"
+    ></app-toast-error>
+  </div>
+</div>
+
+
+

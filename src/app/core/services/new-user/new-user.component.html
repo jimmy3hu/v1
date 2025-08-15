@@ -1,0 +1,37 @@
+<form [formGroup]="form" (ngSubmit)="registrarEmergencia()">
+  <input formControlName="nombre" placeholder="Nombre completo" />
+  <input formControlName="email" placeholder="Correo electrónico" />
+  <input formControlName="telefono" placeholder="Teléfono" />
+  <input formControlName="direccion" placeholder="Dirección" />
+  <input formControlName="tipoMascota" placeholder="Tipo de mascota" />
+  <textarea formControlName="motivo" placeholder="Motivo de la emergencia"></textarea>
+  <button type="submit" [disabled]="cargando">Reservar emergencia</button>
+</form>
+
+<div *ngIf="cargando" class="loading">
+  Procesando tu reserva... Por favor no cierres esta página
+</div>
+
+<div *ngIf="mensajeError" class="alerta-error">
+  {{ mensajeError }}
+  <button (click)="mensajeError = null">Aceptar</button>
+</div>
+
+<div *ngIf="mensajeExito" class="alerta-exito">
+  {{ mensajeExito }}
+  <button (click)="mensajeExito = null">Aceptar</button>
+</div>
+
+<div *ngIf="!cargando && !mensajeError && !mensajeExito" class="instrucciones">
+  Por favor completa el formulario para reservar una emergencia.  Asegúrate de que todos los campos estén correctamente llenos.
+</div>  
+<div class="contacto">
+  Si tienes alguna duda, contáctanos al 
+  <a href="tel:+123456789">+123456789</a> o envíanos un correo a 
+  <a href="mailto:admin&#64;amigovet.com">admin&#64;amigovet.com</a>
+</div>
+
+<div class="politicas">
+  Al enviar este formulario, aceptas nuestras <a href="/politicas-de-privacidad">políticas de privacidad</a> y <a href="/terminos-y-condiciones">términos y condiciones</a>.  
+  Asegúrate de leerlos antes de continuar.
+</div>

@@ -1,0 +1,45 @@
+<form [formGroup]="form" class="reclamaciones-form" (ngSubmit)="enviar()">
+  <fieldset>
+    <legend>Datos del Usuario</legend>
+    <div class="grupo">
+      <input formControlName="nombre" placeholder="Nombre completo" required />
+      <input formControlName="dni" placeholder="DNI" required />
+      <input formControlName="email" placeholder="Correo electrónico" type="email" />
+      <input formControlName="telefono" placeholder="Teléfono" type="tel" />
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Detalle del Servicio</legend>
+    <div class="grupo">
+      <select formControlName="tipoServicio" required>
+        <option value="" disabled selected>Selecciona el servicio</option>
+        <option *ngFor="let s of servicios" [value]="s">{{ s }}</option>
+      </select>
+      <input formControlName="fecha" type="date" placeholder="dd/mm/aaaa" required />
+      <textarea formControlName="detalle" placeholder="Descripción del servicio" rows="4" required></textarea>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Tipo de Reclamo</legend>
+    <div class="grupo">
+      <label><input type="radio" formControlName="tipoReclamo" value="reclamo" /> Reclamo</label>
+      <label><input type="radio" formControlName="tipoReclamo" value="queja" /> Queja</label>
+      <textarea formControlName="motivo" placeholder="Motivo del reclamo o queja" rows="4" required></textarea>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Confirmación</legend>
+    <label class="checkbox">
+      <input type="checkbox" formControlName="acepta" required />
+      Declaro que la información proporcionada es veraz
+    </label>
+  </fieldset>
+
+  <div class="acciones">
+    <button type="submit" [disabled]="form.invalid">Enviar Reclamo</button>
+  </div>
+</form>
+

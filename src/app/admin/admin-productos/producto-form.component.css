@@ -1,0 +1,84 @@
+:root {
+  --color-primario: #4DB6AC;
+  --color-secundario: #455A64;
+  --color-acento: #6FAF8F;
+  --color-alerta: #D77C7C;
+  --color-fondo: #E3F6F5;
+  --color-texto: #444;
+  --sombra-suave: 0 2px 6px rgba(0, 0, 0, 0.05);
+  --sombra-hover: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Contenedor del formulario */
+form {
+  background-color: var(--color-fondo);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: var(--sombra-suave);
+  max-width: 600px;
+  margin: auto;
+}
+
+/* Etiquetas */
+label {
+  font-weight: 600;
+  color: var(--color-secundario);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+/* Inputs y selects */
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--color-acento);
+  border-radius: 8px;
+  font-size: 1rem;
+  color: var(--color-texto);
+  background-color: white;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 3px rgba(77, 182, 172, 0.3);
+}
+
+/* Mensajes de error */
+.text-danger {
+  font-size: 0.85rem;
+  color: var(--color-alerta);
+  margin-top: 0.25rem;
+}
+
+/* Botón guardar */
+.btn-agregar {
+  background-color: white;
+  color: var(--color-acento);
+  border: 2px solid var(--color-acento);
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+  box-shadow: var(--sombra-suave);
+  margin-top: 1rem;
+  width: 100%;
+}
+
+.btn-agregar:hover {
+  background-color: var(--color-acento);
+  color: white;
+  transform: scale(1.03);
+  cursor: pointer;
+}
+
+.btn-agregar:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(111, 175, 143, 0.4);
+}

@@ -1,0 +1,128 @@
+<main class="mb-5">
+  <!-- Encabezado -->
+  <section class="text-center container">
+    <div class="row py-lg-5">
+      <div class="col-lg-6 col-md-8 mx-auto">
+        <h1 class="fw-light fw-semibold">🐾 Nuestros Productos</h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección: Comida y Premios -->
+  <section id="comida" class="container mb-5 categoria-seccion position-relative">
+    <button class="huellita-anchor" (click)="mostrarSeccion('comida')" title="Ver Comida y Premios">🍪</button>
+    <h2 class="categoria-titulo">Comida y Premios</h2>
+    <div *ngIf="visibleSeccion === 'comida'" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+      <div class="col" *ngFor="let item of comidaYPremios; trackBy: trackById">
+        <ng-container *ngTemplateOutlet="cardTemplate; context: { $implicit: item }"></ng-container>
+      </div>
+    </div>
+    <hr class="separador" />
+  </section>
+
+  <!-- Sección: Juguetes y Accesorios -->
+  <section id="juguetes" class="container mb-5 categoria-seccion position-relative">
+    <button class="huellita-anchor" (click)="mostrarSeccion('juguetes')" title="Ver Juguetes y Accesorios">🎾</button>
+    <h2 class="categoria-titulo">Juguetes y Accesorios</h2>
+    <div *ngIf="visibleSeccion === 'juguetes'" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+      <div class="col" *ngFor="let item of juguetesYAccesorios; trackBy: trackById">
+        <ng-container *ngTemplateOutlet="cardTemplate; context: { $implicit: item }"></ng-container>
+      </div>
+    </div>
+    <hr class="separador" />
+  </section>
+
+  <!-- Sección: Limpieza -->
+  <section id="limpieza" class="container mb-5 categoria-seccion position-relative">
+    <button class="huellita-anchor" (click)="mostrarSeccion('limpieza')" title="Ver Limpieza">🧼</button>
+    <h2 class="categoria-titulo">Limpieza</h2>
+    <div *ngIf="visibleSeccion === 'limpieza'" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+      <div class="col" *ngFor="let item of limpieza; trackBy: trackById">
+        <ng-container *ngTemplateOutlet="cardTemplate; context: { $implicit: item }"></ng-container>
+      </div>
+    </div>
+    <hr class="separador" />
+  </section>
+
+  <!-- Sección: Collares y Correas -->
+  <section id="collares" class="container mb-5 categoria-seccion position-relative">
+    <button class="huellita-anchor" (click)="mostrarSeccion('collares')" title="Ver Collares y Correas">🦴</button>
+    <h2 class="categoria-titulo">Collares y Correas</h2>
+    <div *ngIf="visibleSeccion === 'collares'" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+      <div class="col" *ngFor="let item of collaresYCorreas; trackBy: trackById">
+        <ng-container *ngTemplateOutlet="cardTemplate; context: { $implicit: item }"></ng-container>
+      </div>
+    </div>
+    <hr class="separador" />
+  </section>
+
+  <!-- Sección: Camitas y Kennels -->
+  <section id="descanso" class="container mb-5 categoria-seccion position-relative">
+    <button class="huellita-anchor" (click)="mostrarSeccion('descanso')" title="Ver Camitas y Kennels">🛏️</button>
+    <h2 class="categoria-titulo">Camitas y Kennels</h2>
+    <div *ngIf="visibleSeccion === 'descanso'" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+      <div class="col" *ngFor="let item of camitasYKennels; trackBy: trackById">
+        <ng-container *ngTemplateOutlet="cardTemplate; context: { $implicit: item }"></ng-container>
+      </div>
+    </div>
+  </section>
+
+  <!-- Template reutilizable para cada card -->
+  <ng-template #cardTemplate let-item>
+    <div class="card shadow-sm h-100 d-flex flex-column">
+      <div class="img-wrapper">
+        <img
+          class="card-img-top producto-img"
+          [src]="item.thumbnail || (item.images && item.images.length > 0 ? item.images[0] : '')"
+          [alt]="item.title"
+        />
+      </div>
+
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title">{{ item.title }}</h5>
+        <p class="card-text">{{ item.description }}</p>
+        <h6 class="card-subtitle mb-3 text-muted">
+          Precio: S/ {{ item.price.toFixed(2) }}
+        </h6>
+
+        <!-- Botones de acción -->
+        <div class="mt-auto d-flex flex-column gap-2">
+          <button
+            type="button"
+            class="btn btn-agregar w-100"
+            [ngClass]="{ 'btn-agregado': productoAgregadoId === item.id }"
+            (click)="agregarAlCarrito(item)">
+            🐾 Agregar
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-detalles w-100"
+            (click)="toggleInfo(item.id)">
+            {{ expandedProductId === item.id ? '🔽 Ocultar detalles' : '🔍 Ver más detalles' }}
+          </button>
+
+          <!-- Detalles adicionales -->
+          <div class="detalles-adicionales mt-2" *ngIf="expandedProductId === item.id">
+            <p><strong>Marca:</strong> {{ item.brand }}</p>
+            <p><strong>Stock:</strong> {{ item.stock }} unidades</p>
+            <p><strong>Garantía:</strong> {{ item.warrantyInformation }}</p>
+            <p><strong>Envío:</strong> {{ item.shippingInformation }}</p>
+            <p><strong>SKU:</strong> {{ item.sku }}</p>
+            <p><strong>Dimensiones:</strong> {{ item.dimensions.width }}×{{ item.dimensions.height }}×{{ item.dimensions.depth }} cm</p>
+            <p><strong>Peso:</strong> {{ item.weight }} g</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</main>
+
+
+
+
+
+
+
+
+

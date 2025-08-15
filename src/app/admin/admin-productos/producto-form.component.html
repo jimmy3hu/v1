@@ -1,0 +1,35 @@
+<form [formGroup]="form" (ngSubmit)="guardar()" class="p-4 bg-white rounded shadow-sm">
+  <div class="mb-3">
+    <label class="form-label">Título</label>
+    <input formControlName="title" class="form-control" />
+    <div *ngIf="form.get('title')?.invalid && form.get('title')?.touched" class="text-danger">
+      El título es obligatorio y debe tener al menos 3 caracteres.
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Descripción</label>
+    <textarea formControlName="description" class="form-control"></textarea>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Categoría</label>
+    <select formControlName="category" class="form-select">
+      <option value="">Seleccione una categoría</option>
+      <option value="comida">Comida</option>
+      <option value="juguetes">Juguetes</option>
+      <option value="limpieza">Limpieza</option>
+      <option value="collares">Collares</option>
+      <option value="descanso">Descanso</option>
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Precio</label>
+    <input type="number" formControlName="price" class="form-control" />
+  </div>
+
+  <!-- Puedes seguir agregando campos como stock, brand, dimensions, etc. -->
+
+  <button type="submit" class="btn btn-agregar">💾 Guardar producto</button>
+</form>

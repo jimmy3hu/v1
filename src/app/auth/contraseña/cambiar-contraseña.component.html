@@ -1,0 +1,64 @@
+<div class="contenedor">
+  <h2 class="text-primary mb-4">Cambiar Contraseña</h2>
+
+  <form #form="ngForm" (ngSubmit)="onSubmit(form)">
+    <!-- 🔐 Nueva contraseña -->
+    <div class="form-floating mb-3 position-relative">
+      <input
+        [type]="verNueva ? 'text' : 'password'"
+        id="nueva"
+        name="nueva"
+        class="form-control"
+        placeholder="Nueva contraseña"
+        [(ngModel)]="nueva"
+        required
+        autocomplete="off"
+      />
+      <label for="nueva">Nueva contraseña</label>
+
+      <!-- 👁️ Ojito -->
+      <button
+        type="button"
+        class="btn btn-sm btn-outline-secondary position-absolute top-50 end-0 translate-middle-y me-3"
+        (click)="verNueva = !verNueva"
+        aria-label="Mostrar u ocultar nueva contraseña"
+      >
+        <i class="bi" [ngClass]="verNueva ? 'bi-eye-slash' : 'bi-eye'"></i>
+      </button>
+    </div>
+
+    <!-- 🔒 Confirmar contraseña -->
+    <div class="form-floating mb-3 position-relative">
+      <input
+        [type]="verConfirmar ? 'text' : 'password'"
+        id="confirmar"
+        name="confirmar"
+        class="form-control"
+        placeholder="Confirmar contraseña"
+        [(ngModel)]="confirmar"
+        required
+        autocomplete="off"
+      />
+      <label for="confirmar">Confirmar contraseña</label>
+
+      <!-- 👁️ Ojito -->
+      <button
+        type="button"
+        class="btn btn-sm btn-outline-secondary position-absolute top-50 end-0 translate-middle-y me-3"
+        (click)="verConfirmar = !verConfirmar"
+        aria-label="Mostrar u ocultar confirmación"
+      >
+        <i class="bi" [ngClass]="verConfirmar ? 'bi-eye-slash' : 'bi-eye'"></i>
+      </button>
+    </div>
+
+    <!-- 🚀 Botón actualizar -->
+    <button type="submit" class="btn btn-primary w-100 py-2">
+      <i class="bi bi-shield-lock-fill me-1"></i> Actualizar contraseña
+    </button>
+  </form>
+
+  <!-- 🧠 Feedback emocional -->
+  <p class="text-danger mt-3" *ngIf="error">{{ error }}</p>
+  <p class="text-success mt-3" *ngIf="exito">✅ Contraseña actualizada. Redirigiendo...</p>
+</div>

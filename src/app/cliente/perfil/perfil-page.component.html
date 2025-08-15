@@ -1,0 +1,78 @@
+<!-- 🧡 Saludo emocional: visible solo una vez, antes del menú clínico -->
+<section class="bloque-saludo espacio-inferior ajuste-saludo">
+  <h2 class="bloque-saludo__titulo saludo-unica">{{ saludoPersonalizado }}</h2>
+  <p class="bloque-saludo__descripcion mensaje-bienvenida">
+    Desde este panel puedes revisar la información de tus mascotas, vacunas y más.
+  </p>
+</section>
+
+<!-- 📄 Menú clínico con tabs -->
+<mat-tab-group class="grupo-clinico espacio-final" animationDuration="300ms">
+  <!-- 🧍 Mi Información -->
+  <mat-tab label="📄 Mi Información">
+    <app-perfil-usuario
+      [usuario]="usuario"
+      [modoEdicion]="modoEdicion"
+      (editar)="habilitarEdicion()"
+      (guardar)="guardarCambios($event)"
+      (cancelar)="cancelarEdicion()"
+    ></app-perfil-usuario>
+  </mat-tab>
+
+  <!-- 🐾 Mis Mascotas -->
+  <mat-tab label="🐶 Mis Mascotas">
+    <section class="panel-mascotas espacio-inferior">
+      <app-mascotas-list
+        [mascotas]="mascotas"
+        (editar)="editarMascota($event)"
+      ></app-mascotas-list>
+
+      <hr class="separador-emocional" />
+
+      <app-formulario-mascota
+        *ngIf="modoEdicion"
+        [mascota]="mascotaSeleccionada"
+        (guardar)="guardarMascotaEditada($event)"
+        (cancelar)="cancelarEdicion()"
+      ></app-formulario-mascota>
+
+      <app-formulario-mascota
+        *ngIf="!modoEdicion"
+        (guardar)="agregarMascota($event)"
+      ></app-formulario-mascota>
+    </section>
+  </mat-tab>
+
+  <!-- 💉 Vacunas -->
+  <mat-tab label="💉 Vacunas">
+    <app-vacunas-panel [mascotas]="mascotas"></app-vacunas-panel>
+  </mat-tab>
+
+  <!-- 🔬 Exámenes -->
+  <mat-tab label="🔬 Exámenes">
+    <app-examenes-panel [mascotas]="mascotas"></app-examenes-panel>
+  </mat-tab>
+
+  <!-- 🩺 Tratamientos -->
+  <mat-tab label="🩺 Tratamientos">
+    <app-tratamientos-panel [mascotas]="mascotas"></app-tratamientos-panel>
+  </mat-tab>
+
+
+  <!-- 🔪🪒 Cirugías -->
+  <mat-tab label="🔪🪒 Cirugías">
+    <app-cirugias-panel [mascotas]="mascotas"></app-cirugias-panel>
+  </mat-tab>
+</mat-tab-group>
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,149 @@
+/* 🐾 Panel por mascota */
+.mascota-panel {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  border-radius: 12px;
+  background-color: #E3F6F5;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  border-left: 6px solid #6FAF8F;
+}
+
+/* 🐶 Encabezado con foto */
+.mascota-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.mascota-foto {
+  max-width: 90px;
+  max-height: 120px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid #6FAF8F;
+  background-color: #f0f0f0;
+  margin: 12px;
+}
+
+/* 🧬 Bloque clínico */
+.bloque-clinico {
+  margin-top: 1rem;
+}
+
+/* 📋 Lista clínica */
+.lista-clinica {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.item-clinico {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #130303;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 🧸 Estado vacío emocional */
+.estado-vacio {
+  padding: 1rem;
+  background-color: #fff8e1;
+  border: 1px solid #ffe0b2;
+  border-radius: 8px;
+  color: #8d6e63;
+  font-style: italic;
+  text-align: center;
+}
+
+/* ➕ Botón agregar y acciones */
+.boton-accion {
+  background-color: #4DB6AC;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.boton-accion:hover {
+  background-color: #6FAF8F;
+}
+
+/* 📄 Formulario clínico base */
+.formulario-clinico {
+  margin-top: 1rem;
+  padding: 1.5rem;
+  background-color: #E3F6F5;
+  border-radius: 10px;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 640px;
+}
+
+/* 📋 Fila de formulario */
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* ✏️ Inputs, selects y fechas armonizados */
+.input-clinico {
+  display: block;
+  width: 100%;
+  padding: 1rem 1.2rem;
+  font-size: 1.05rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  box-sizing: border-box;
+  font-family: inherit;
+  height: 56px; /* ✅ altura fija para todos */
+  line-height: 1.4;
+  appearance: none;
+}
+
+/* 🗓️ Forzar altura en selects y fechas */
+select.input-clinico,
+input[type="date"].input-clinico {
+  height: 56px;
+  padding-right: 2rem;
+}
+
+/* 📝 Textarea con altura emocional */
+textarea.input-clinico {
+  padding: 1rem 1.2rem;
+  font-size: 1.05rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* 🎯 Botones centrados */
+.botones-formulario {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* 🔍 Focus visual */
+.input-clinico:focus {
+  border-color: #6FAF8F;
+  outline: none;
+}
+

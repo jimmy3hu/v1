@@ -1,0 +1,95 @@
+<main class="mb-5">
+  <!-- Encabezado -->
+  <section class="text-center container">
+    <div class="row py-lg-5">
+      <div class="col-lg-6 col-md-8 mx-auto">
+        <h1 class="fw-light fw-semibold">🐾 Nuestros Productos</h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- Secciones por categoría -->
+  <section *ngFor="let categoria of [
+    { id: 'comida', titulo: 'Comida y Premios', icono: '🍪', items: comidaYPremios },
+    { id: 'juguetes', titulo: 'Juguetes y Accesorios', icono: '🎾', items: juguetesYAccesorios },
+    { id: 'limpieza', titulo: 'Limpieza', icono: '🧼', items: limpieza },
+    { id: 'collares', titulo: 'Collares y Correas', icono: '🦴', items: collaresYCorreas },
+    { id: 'descanso', titulo: 'Camitas y Kennels', icono: '🛏️', items: camitasYKennels }
+  ]" [attr.id]="categoria.id" class="container mb-5 categoria-seccion position-relative">
+
+    <button class="huellita-anchor" (click)="mostrarSeccion(categoria.id)" [title]="'Ver ' + categoria.titulo">
+      {{ categoria.icono }}
+    </button>
+
+    <h2 class="categoria-titulo">{{ categoria.titulo }}</h2>
+
+    <div *ngIf="visibleSeccion === categoria.id" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+      <div class="col" *ngFor="let item of categoria.items; trackBy: trackById">
+        <ng-container *ngTemplateOutlet="cardTemplate; context: { $implicit: item }"></ng-container>
+      </div>
+    </div>
+
+    <hr class="separador" />
+  </section>
+
+  <!-- Template reutilizable para cada card -->
+  <ng-template #cardTemplate let-item>
+    <div class="card shadow-sm h-100 d-flex flex-column">
+      <div class="img-wrapper">
+        <img
+          class="card-img-top producto-img"
+          [src]="item.thumbnail || (item.images?.length ? item.images[0] : '')"
+          [alt]="item.title || 'Producto sin título'"
+        />
+      </div>
+
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title">{{ item.title }}</h5>
+        <p class="card-text">{{ item.description }}</p>
+        <h6 class="card-subtitle mb-3 text-muted">
+          Precio: S/ {{ item.price?.toFixed(2) || '0.00' }}
+        </h6>
+
+        <!-- Botones de acción -->
+        <div class="mt-auto d-flex flex-column gap-2">
+          <button
+            type="button"
+            class="btn btn-agregar w-100"
+            [ngClass]="{ 'btn-agregado': productoAgregadoId === item.id }"
+            (click)="agregarAlCarrito(item)">
+            🐾 Agregar
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-detalles w-100"
+            (click)="toggleInfo(item.id)">
+            {{ expandedProductId === item.id ? '🔽 Ocultar detalles' : '🔍 Ver más detalles' }}
+          </button>
+
+          <!-- Detalles adicionales -->
+          <div class="detalles-adicionales mt-2" *ngIf="expandedProductId === item.id">
+            <p><strong>Marca:</strong> {{ item.brand || 'No disponible' }}</p>
+            <p><strong>Stock:</strong> {{ item.stock || 0 }} unidades</p>
+            <p><strong>Garantía:</strong> {{ item.warrantyInformation || 'No especificada' }}</p>
+            <p><strong>Envío:</strong> {{ item.shippingInformation || 'No especificado' }}</p>
+            <p><strong>SKU:</strong> {{ item.sku || 'N/A' }}</p>
+            <p><strong>Dimensiones:</strong>
+              {{ item.dimensions?.width || '-' }}×{{ item.dimensions?.height || '-' }}×{{ item.dimensions?.depth || '-' }} cm
+            </p>
+            <p><strong>Peso:</strong> {{ item.weight || 0 }} g</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</main>
+
+
+
+
+
+
+
+
+

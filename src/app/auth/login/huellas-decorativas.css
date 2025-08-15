@@ -1,0 +1,62 @@
+/* 🎨 Fondo general */
+.bg-amigovet {
+  background-color: var(--color-fondo);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 🐾 Huellitas decorativas */
+.huella {
+  position: absolute;
+  width: 60px;
+  opacity: 0.25;
+  filter: grayscale(100%) brightness(0.6);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.3s ease;
+  animation: huellaFadeIn 1s ease-out;
+}
+
+.huella:hover {
+  transform: scale(1.2) rotate(10deg);
+}
+
+/* 🐾 Animación de entrada */
+@keyframes huellaFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 0.25;
+    transform: scale(1);
+  }
+}
+
+/* 🐾 Animación flotante */
+@keyframes flotar {
+  0%   { transform: translateY(0) scale(1); }
+  50%  { transform: translateY(-10px) scale(1.1); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* 📍 Posiciones fijas */
+.huella-top-left     { top: 20px; left: 20px; }
+.huella-top-right    { top: 40px; right: 40px; }
+.huella-bottom-right { bottom: 30px; right: 30px; }
+.huella-top-center   { top: 20px; left: 50%; transform: translateX(-50%); }
+.huella-bottom-left  { bottom: 30px; left: 30px; }
+
+/* 📍 Posiciones flotantes */
+.huella-floating-1 { top: 25%; left: 15%; animation: flotar 7s ease-in-out infinite; }
+.huella-floating-2 { top: 60%; left: 70%; animation: flotar 9s ease-in-out infinite; }
+.huella-floating-3 { top: 80%; left: 40%; animation: flotar 6s ease-in-out infinite; }
+.huella-floating-4 { top: 35%; left: 25%; animation: flotar 8s ease-in-out infinite; }
+.huella-floating-5 { top: 65%; left: 80%; animation: flotar 10s ease-in-out infinite; }
+.huella-floating-6 { top: 75%; left: 10%; animation: flotar 7s ease-in-out infinite; }
+
+/* 🧼 Formulario por encima */
+form {
+  position: relative;
+  z-index: 2;
+}

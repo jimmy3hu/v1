@@ -1,0 +1,79 @@
+.recuperar-wrapper {
+  background-color: var(--color-azul-suave);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.recuperar-content {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  max-width: 500px;
+  width: 100%;
+  padding: 40px;
+  text-align: center;
+}
+
+.recuperar-content h2 {
+  color: var(--color-secundario);
+  font-size: 1.6rem;
+  margin-bottom: 12px;
+}
+
+.recuperar-content p {
+  font-size: 1rem;
+  color: var(--color-texto);
+  margin-bottom: 24px;
+}
+
+.recuperar-form label {
+  display: block;
+  text-align: left;
+  font-weight: bold;
+  color: var(--color-texto);
+  margin-bottom: 6px;
+}
+
+.recuperar-form input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--color-secundario);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  margin-bottom: 16px;
+  box-sizing: border-box;
+}
+
+.btn-enviar {
+  background-color: var(--color-primario);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-enviar:hover {
+  background-color: var(--color-acento);
+}
+
+.mensaje-exito {
+  margin-top: 16px;
+  color: var(--color-secundario);
+  background-color: #d4edda;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+

@@ -1,0 +1,146 @@
+<!-- ✅ Notificación emocional -->
+<div *ngIf="mostrarNotificacion" class="toast-notificacion" [ngClass]="mensajeError ? 'error' : 'exito'">
+  <span class="icono-toast">
+    {{ mensajeError ? '❌' : '✅' }}
+  </span>
+  <span class="mensaje-toast">
+    {{ mensajeError || '¡Registro exitoso!' }}
+  </span>
+</div>
+
+<div class="container mt-5 position-relative" style="overflow: hidden;">
+  <!-- 🐾 Huellitas decorativas -->
+  <img src="assets/images/huella-perro.png" class="huella huella-top-left" />
+  <img src="assets/images/huella-gato.png" class="huella huella-top-right" />
+  <img src="assets/images/huella-conejo.png" class="huella huella-bottom-right" />
+  <img src="assets/images/huella-perro.png" class="huella huella-floating-1" />
+  <img src="assets/images/huella-gato.png" class="huella huella-floating-2" />
+  <img src="assets/images/huella-conejo.png" class="huella huella-floating-3" />
+  <img src="assets/images/huella-perro.png" class="huella huella-top-center" />
+  <img src="assets/images/huella-gato.png" class="huella huella-bottom-left" />
+  <img src="assets/images/huella-conejo.png" class="huella huella-floating-4" />
+  <img src="assets/images/huella-perro.png" class="huella huella-floating-5" />
+  <img src="assets/images/huella-gato.png" class="huella huella-floating-6" />
+
+  <!-- 🧾 Formulario -->
+  <h2>Formulario de Registro</h2>
+  <form #registroForm="ngForm" (ngSubmit)="onSubmit(registroForm)">
+    <div class="d-flex flex-wrap gap-4">
+      <!-- 📋 Datos personales -->
+      <div class="flex-grow-1" style="min-width: 300px;">
+        <div class="mb-3 w-50">
+          <label for="nombre" class="form-label">Nombre completo</label>
+          <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Ingresa tu nombre" ngModel required />
+        </div>
+
+        <div class="mb-3 w-50">
+          <label for="correo" class="form-label">Correo electrónico</label>
+          <input type="email" class="form-control" id="correo" name="correo" placeholder="ejemplo@correo.com" ngModel required email />
+        </div>
+
+        <div class="mb-3 w-50">
+          <label for="telefono" class="form-label">Teléfono</label>
+          <input type="tel" class="form-control" id="telefono" name="telefono" placeholder="Ingresa tu número de teléfono" ngModel required />
+        </div>
+
+        <div class="mb-3 w-50">
+          <label for="clave" class="form-label">Contraseña</label>
+          <input type="password" class="form-control" id="clave" name="clave" placeholder="Ingresa tu contraseña" ngModel required minlength="8" />
+        </div>
+      </div>
+
+      <!-- 📷 Foto del usuario + género -->
+      <div class="text-center" style="width: 160px;">
+        <label class="form-label">Foto del usuario</label>
+        <div class="cuadro-foto mb-2 mx-auto">
+          <div class="img-preview"
+            [ngStyle]="{
+              'background-image': imagenPrevia ? 'url(' + imagenPrevia + ')' : 'url(assets/' + (generoUsuario === 'Femenino' ? 'mujer.jpg' : generoUsuario === 'Masculino' ? 'hombre.jpg' : 'usuario.jpg') + ')'
+            }">
+          </div>
+        </div>
+
+        <label class="upload-label mt-2 d-block text-center">
+          📷 Seleccionar archivo
+          <input type="file" class="upload-input" (change)="mostrarVistaPrevia($event)" accept="image/*" name="fotoUsuario" ngModel />
+        </label>
+
+        <div class="mb-3 mt-2">
+          <label for="generoUsuario" class="form-label">Género</label>
+          <select class="form-select" id="generoUsuario" name="generoUsuario" [(ngModel)]="generoUsuario" required>
+            <option value="" disabled selected>Selecciona</option>
+            <option value="Femenino">Femenino</option>
+            <option value="Masculino">Masculino</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <h4 class="mt-4">Información de la Mascota</h4>
+
+    <div class="d-flex flex-wrap gap-4">
+      <!-- 📋 Columna izquierda -->
+      <div class="flex-grow-1" style="min-width: 300px;">
+        <div class="mb-3 w-50">
+          <label for="nombreMascota" class="form-label">Nombre de la mascota</label>
+          <input type="text" class="form-control" id="nombreMascota" name="nombreMascota" placeholder="Firulais" ngModel required />
+        </div>
+
+        <div class="mb-3 w-50">
+          <label for="raza" class="form-label">Raza</label>
+          <input type="text" class="form-control" id="raza" name="raza" placeholder="Labrador" ngModel />
+        </div>
+
+        <div class="mb-3 w-50">
+          <label for="edad" class="form-label">Edad (años)</label>
+          <input type="number" class="form-control" id="edad" name="edad" ngModel min="0" />
+        </div>
+
+        <div class="mb-3 w-50">
+          <label for="peso" class="form-label">Peso (kg)</label>
+          <input type="number" class="form-control" id="peso" name="peso" ngModel min="0" />
+        </div>
+
+        <div class="mb-3 w-50">
+          <label for="sexo" class="form-label">Sexo</label>
+          <select class="form-select" id="sexo" name="sexo" ngModel required>
+            <option value="" disabled selected>Selecciona</option>
+            <option value="Hembra">Hembra</option>
+            <option value="Macho">Macho</option>
+          </select>
+        </div>
+
+        <div class="mb-3 w-50">
+          <label for="observaciones" class="form-label">Observaciones médicas</label>
+          <textarea class="form-control" id="observaciones" name="observaciones" rows="3" placeholder="Alergias, enfermedades, etc." ngModel></textarea>
+        </div>
+      </div>
+
+      <!-- 🐾 Foto mascota -->
+      <div class="text-center" style="width: 160px;">
+        <label class="form-label">Foto de la mascota</label>
+        <div class="cuadro-foto mb-2 mx-auto">
+          <div class="img-preview"
+            [ngStyle]="{
+              'background-image': imagenMascotaPrevia ? 'url(' + imagenMascotaPrevia + ')' : tipoMascota === 'Perro' ? 'url(assets/perro.jpg)' : tipoMascota === 'Gato' ? 'url(assets/gato.jpg)' : 'url(assets/mascota.jpg)',
+              'border': tipoMascota === 'Perro' ? '3px solid #8D6E63' : tipoMascota === 'Gato' ? '3px solid #7986CB' : '3px solid #BDBDBD'
+            }">
+          </div>
+        </div>
+
+        <label class="upload-label mt-2 d-block text-center">
+          🐾 Seleccionar archivo
+          <input type="file" class="upload-input" (change)="mostrarVistaPreviaMascota($event)" accept="image/*" name="fotoMascota" ngModel />
+        </label>
+      </div>
+    </div>
+
+    <!-- 💼 Botón de registro -->
+    <div class="text-end espacio-final">
+      <button type="submit" class="btn btn-success" [disabled]="registroForm.invalid">
+        Registrar usuario y mascota
+      </button>
+    </div>
+  </form>
+</div>

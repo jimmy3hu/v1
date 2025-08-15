@@ -1,0 +1,317 @@
+:root {
+  --color-primario: #4DB6AC;
+  --color-secundario: #455A64;
+  --color-acento: #6FAF8F;
+  --color-alerta: #D77C7C;
+  --color-fondo: #E3F6F5;
+  --color-texto: #333;
+}
+
+:host {
+  display: block;
+  padding: 1rem;
+  background-color: var(--color-fondo);
+}
+
+/* Contenedor principal en fila */
+.mascotas-list-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Tarjeta de mascota armonizada */
+.mascota-card {
+  flex: 1 1 100%;
+  background-color: var(--color-fondo);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  padding: 1.5rem;
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  flex-wrap: wrap;
+  min-height: 280px;
+  align-items: flex-start;
+}
+
+/* Botón de edición */
+.boton-editar {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background-color: var(--color-primario);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.boton-editar:hover {
+  background-color: var(--color-acento);
+}
+
+/* Columna izquierda: datos generales */
+.columna-izquierda {
+  flex: 1 1 40%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Columna derecha: secciones clínicas */
+.columna-derecha {
+  flex: 1 1 55%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+/* Encabezado con miniatura y nombre */
+.encabezado {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+}
+
+/* FOTO MINIATURA en tarjeta */
+.foto-grande {
+  width: auto;
+  max-width: 90px;
+  aspect-ratio: auto;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--color-primario);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  background-color: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.vertical-foto {
+  border-radius: 16px;
+  background: linear-gradient(to bottom, #f0f0f0, #e0e0e0);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.08);
+}
+
+
+.foto-grande-img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  aspect-ratio: auto;
+  transition: aspect-ratio 0.3s ease;
+  display: block;
+}
+
+/* Fallback si no hay foto */
+.foto-grande-img[src*="foto-default"] {
+  object-fit: contain;
+  opacity: 0.6;
+  aspect-ratio: 2 / 3;
+}
+
+/* FOTO en formulario */
+.foto-preview {
+  width: 100%;
+  max-width: 140px;
+  height: auto;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid var(--color-primario);
+  box-shadow: 0 0 0 2px #fff;
+  aspect-ratio: auto;
+  transition: aspect-ratio 0.3s ease;
+}
+
+.foto-placeholder {
+  width: 140px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f0f0f0;
+  font-size: 0.9rem;
+  color: #777;
+  font-weight: 500;
+  text-transform: lowercase;
+  text-align: center;
+  border-radius: 12px;
+  border: 2px solid var(--color-primario);
+  box-shadow: 0 0 0 2px #fff;
+}
+
+/* Nombre de mascota */
+.nombre {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--color-secundario);
+  margin: 0;
+}
+
+/* Lista de datos */
+.info ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.info li {
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+  color: var(--color-texto);
+}
+
+.info strong {
+  color: var(--color-secundario);
+  font-weight: 500;
+}
+
+/* Secciones clínicas */
+.seccion {
+  background-color: #f9f9f9;
+  border-left: 4px solid var(--color-primario);
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.04);
+}
+
+.seccion h4 {
+  margin-bottom: 0.5rem;
+  color: var(--color-primario);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.seccion ul {
+  padding-left: 1rem;
+  margin: 0;
+}
+
+.seccion li {
+  margin-bottom: 0.3rem;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* Estado vacío armonizado */
+.estado-vacio-mascotas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.8rem;
+  padding: 1.5rem;
+  background-color: var(--color-fondo);
+  border-radius: 12px;
+  box-shadow: none;
+  color: var(--color-secundario);
+}
+
+.estado-vacio-mascotas img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  opacity: 0.6;
+  margin-bottom: 0.5rem;
+}
+
+.estado-vacio-mascotas h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-secundario);
+}
+
+.estado-vacio-mascotas p {
+  font-size: 0.95rem;
+  color: #666;
+}
+
+/* Formulario de nueva mascota */
+.formulario-mascota {
+  background-color: #fff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.formulario-mascota h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-primario);
+  margin-bottom: 0.5rem;
+}
+
+.formulario-mascota label {
+  font-weight: 500;
+  color: var(--color-secundario);
+}
+
+.formulario-mascota input,
+.formulario-mascota select {
+  padding: 0.6rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+  color: var(--color-texto);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .mascotas-list-container {
+    flex-direction: column;
+    padding: 0 1rem;
+  }
+
+  .mascota-card {
+    flex-direction: column;
+    padding: 1rem;
+    max-width: 100%;
+  }
+
+  .columna-izquierda,
+  .columna-derecha {
+    flex: 1 1 100%;
+  }
+
+  .encabezado {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .foto-grande {
+    max-width: 64px;
+  }
+
+  .foto-preview,
+  .foto-placeholder {
+    max-width: 120px;
+    height: auto;
+  }
+
+  .nombre {
+    font-size: 1.3rem;
+  }
+
+  .estado-vacio-mascotas h4 {
+    font-size: 1rem;
+  }
+
+  .estado-vacio-mascotas p {
+    font-size: 0.9rem;
+  }
+}
+

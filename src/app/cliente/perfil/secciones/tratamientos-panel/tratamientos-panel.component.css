@@ -1,0 +1,135 @@
+/* 🐾 Panel por mascota */
+.mascota-panel {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  border-radius: 12px;
+  background-color: #E3F6F5;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  border-left: 6px solid #6FAF8F;
+}
+
+/* 🐶 Encabezado con foto */
+.mascota-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.mascota-foto {
+  max-width: 90px;
+  max-height: 120px;
+  width: auto;
+  height: auto;
+  aspect-ratio: auto;
+  display: block;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid #6FAF8F;
+  background-color: #f0f0f0;
+}
+
+/* 🩺 Contenido de tratamientos */
+.tratamientos-contenido {
+  margin-top: 1rem;
+}
+
+/* 📋 Lista de tratamientos */
+.tratamientos-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tratamientos-lista li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #130303;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 🐾 Estado vacío emocional */
+.estado-vacio {
+  padding: 1rem;
+  background-color: #fff8e1;
+  border: 1px solid #ffe0b2;
+  border-radius: 8px;
+  color: #8d6e63;
+  font-style: italic;
+  text-align: center;
+}
+
+/* ➕ Botón agregar tratamiento */
+.boton-agregar {
+  margin-top: 1rem;
+  background-color: #4DB6AC;
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.boton-agregar:hover {
+  background-color: #6FAF8F;
+}
+
+/* 📄 Formulario flotante */
+.formulario-tratamiento {
+  margin-top: 1rem;
+  padding: 1rem;
+  background-color: #E3F6F5;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.formulario-tratamiento input,
+.formulario-tratamiento textarea {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.input-tratamiento,
+textarea,
+input[type="date"] {
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  background-color: #fff;
+}
+
+.botones-formulario {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.boton-accion {
+  background-color: #4DB6AC;
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.boton-accion:hover {
+  background-color: #6FAF8F;
+}

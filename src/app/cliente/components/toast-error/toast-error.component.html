@@ -1,0 +1,5 @@
+<div class="toast-error" *ngIf="mensaje">
+  <span class="icon">🐾</span>
+  <span class="mensaje">{{ mensaje }}</span>
+  <button class="cerrar" (click)="cerrar.emit()" aria-label="Cerrar mensaje">✖</button>
+</div>

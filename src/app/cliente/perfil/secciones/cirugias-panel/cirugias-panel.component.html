@@ -1,0 +1,85 @@
+<div *ngFor="let mascota of mascotas; let i = index" class="mascota-panel">
+  <!-- 🐶 Encabezado con foto y nombre -->
+  <div class="mascota-header">
+    <img 
+      [src]="mascota.fotoUrl|| 'assets/foto-default.png'" 
+      class="mascota-foto" 
+      alt="Foto de {{ mascota.nombre }}" 
+      loading="lazy"
+    />
+    <div class="mascota-info">
+      <h3 class="mascota-nombre">{{ mascota.nombre }}</h3>
+      <p class="mascota-detalle">{{ mascota.raza || 'Sin raza' }} · {{ mascota.edad ?? '—' }} años</p>
+    </div>
+  </div>
+
+  <!-- 🧬 Bloque clínico de cirugías -->
+  <div class="bloque-clinico">
+    <ng-container *ngIf="tienecirugias(mascota); else estadoVacio">
+      <ul class="lista-clinica">
+        <li *ngFor="let c of mascota.cirugias" class="item-clinico">
+          <strong>{{ c.nombre }}</strong> —
+          <span>{{ c.fecha | date: 'dd/MM/yyyy' }}</span>
+          <button class="boton-accion" (click)="verDetalleCirugia(c)">🔍 Ver detalle</button>
+        </li>
+      </ul>
+    </ng-container>
+
+    <!-- 🧸 Estado vacío emocional -->
+    <ng-template #estadoVacio>
+      <div class="estado-vacio">
+        🧸 Aún no hay cirugías registradas para <strong>{{ mascota.nombre }}</strong>.<br />
+        Puedes solicitarlas desde el servicio clínico o subir resultados manualmente.
+      </div>
+    </ng-template>
+
+    <!-- ➕ Botón para agregar nueva cirugía -->
+    <button class="boton-accion" (click)="abrirFormularioCirugia(mascota)">➕ Agregar cirugía</button>
+
+    <!-- 📄 Formulario flotante armonizado -->
+    <div *ngIf="formularioActivo[mascota.id]" class="formulario-clinico formulario-cirugia100">
+      <div class="form-row">
+        <label for="tipoCirugia-{{ i }}">Tipo de cirugía</label>
+        <select 
+          id="tipoCirugia-{{ i }}" 
+          [(ngModel)]="nuevaCirugia[mascota.id]" 
+          class="input-clinico"
+        >
+          <option disabled selected>Selecciona cirugía</option>
+          <ng-container *ngFor="let grupo of gruposCirugias">
+            <optgroup [label]="grupo.tipo">
+              <option *ngFor="let opcion of grupo.opciones" [value]="opcion">
+                {{ opcion }}
+              </option>
+            </optgroup>
+          </ng-container>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label for="fechaCirugia-{{ i }}">Fecha</label>
+        <input 
+          type="date" 
+          id="fechaCirugia-{{ i }}" 
+          [(ngModel)]="fechaCirugia[mascota.id]" 
+          class="input-clinico"
+        />
+      </div>
+
+      <!-- 🎯 Botones centrados -->
+      <div class="botones-formulario">
+        <button 
+          class="boton-accion" 
+          (click)="agregarCirugia(mascota)" 
+          [disabled]="!nuevaCirugia[mascota.id] || !fechaCirugia[mascota.id]"
+        >
+          💾 Guardar
+        </button>
+        <button class="boton-accion" (click)="formularioActivo[mascota.id] = false">
+          ❌ Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,121 @@
+:host {
+  display: block;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+/* Animación suave de entrada */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Formulario de edición */
+.formulario-edicion {
+  background-color: #f0f8ff;
+  background-repeat: repeat;
+  background-size: 100px;
+  padding: 2.5rem 3rem;
+  border-radius: 16px;
+  margin-top: 2rem;
+  animation: fadeIn 0.3s ease-in-out;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Título emocional */
+.titulo-formulario {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--color-primario);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+/* Layout horizontal real */
+.formulario-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+/* Columnas con ritmo */
+.columna {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Etiquetas e inputs */
+label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 500;
+  color: var(--color-secundario);
+  font-size: 0.95rem;
+}
+
+input,
+select {
+  padding: 0.6rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+  background-color: #fff;
+  transition: border-color 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--color-primario);
+  outline: none;
+}
+
+/* Campos inválidos */
+.invalido {
+  border-color: crimson;
+  background-color: #ffe6e6;
+}
+
+/* Botones con presencia emocional */
+.botones {
+  margin-top: 2.5rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+button {
+  padding: 0.7rem 1.4rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-size: 0.95rem;
+}
+
+button[type="submit"] {
+  background-color: var(--color-primario);
+  color: #fff;
+}
+
+button[type="submit"]:hover {
+  background-color: var(--color-primario-hover);
+}
+
+button[type="button"] {
+  background-color: #eee;
+  color: var(--color-texto);
+}
+
+button[type="button"]:hover {
+  background-color: #ddd;
+}

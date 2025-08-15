@@ -1,0 +1,75 @@
+<div *ngFor="let mascota of mascotas" class="mascota-panel">
+  <!-- 🐶 Encabezado -->
+  <div class="mascota-header">
+    <img *ngIf="mascota.fotoUrl" [src]="mascota.fotoUrl" alt="{{ mascota.nombre }}" class="mascota-foto" />
+    <h3>{{ mascota.nombre }}</h3>
+  </div>
+
+  <!-- 🧬 Lista de exámenes -->
+  <div class="examenes-contenido">
+    <ng-container *ngIf="tieneExamenes(mascota); else estadoVacio">
+      <ul class="examenes-lista">
+        <li *ngFor="let examen of mascota.examenes" class="examen-item">
+          <strong>{{ examen.tipo }}</strong> —
+          <span>{{ examen.fecha | date: 'dd/MM/yyyy' }}</span>
+          <small *ngIf="examen.resultado">({{ examen.resultado }})</small>
+          <button class="boton-accion" (click)="verDetalleExamen(examen)">🔍 Ver detalle</button>
+        </li>
+      </ul>
+    </ng-container>
+
+    <!-- 🧪 Estado vacío emocional -->
+    <ng-template #estadoVacio>
+      <div class="estado-vacio">
+        🧪 Aún no hay exámenes registrados para <strong>{{ mascota.nombre }}</strong>.<br />
+        Puedes solicitarlos desde el servicio clínico o subir resultados manualmente.
+      </div>
+    </ng-template>
+
+    <!-- ➕ Botón para abrir formulario -->
+    <button class="boton-accion" (click)="abrirFormulario(mascota)">➕ Agregar examen</button>
+
+    <!-- 📄 Formulario flotante solo si coincide el ID -->
+    <div *ngIf="mascotaMostrandoFormulario === mascota.id" class="formulario-clinico w-50">
+      <div class="form-row">
+        <label for="tipoExamen-{{ mascota.id }}">Tipo de examen</label>
+        <input
+          id="tipoExamen-{{ mascota.id }}"
+          type="text"
+          list="examenes-sugeridos"
+          [(ngModel)]="nuevoExamen.tipo"
+          placeholder="Ej. Hemograma, Ecografía..."
+          class="input-clinico"
+        />
+        <datalist id="examenes-sugeridos">
+          <option *ngFor="let examen of examenesSugeridos" [value]="examen"></option>
+        </datalist>
+      </div>
+
+      <div class="form-row">
+        <label for="fechaExamen-{{ mascota.id }}">Fecha</label>
+        <input
+          id="fechaExamen-{{ mascota.id }}"
+          type="date"
+          [(ngModel)]="nuevoExamen.fecha"
+          class="input-clinico"
+        />
+      </div>
+
+      <div class="form-row">
+        <label for="resultadoExamen-{{ mascota.id }}">Resultado o notas</label>
+        <textarea
+          id="resultadoExamen-{{ mascota.id }}"
+          [(ngModel)]="nuevoExamen.resultado"
+          placeholder="Observaciones..."
+          class="input-clinico"
+        ></textarea>
+      </div>
+
+      <div class="botones-formulario">
+        <button class="boton-accion" (click)="guardarExamen(mascota)">💾 Guardar</button>
+        <button class="boton-accion" (click)="cerrarFormulario()">❌ Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>

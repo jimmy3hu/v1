@@ -1,0 +1,32 @@
+<div class="detalle-servicio container mt-4" *ngIf="servicio">
+  <h2 class="titulo-seccion">Detalle del Servicio</h2>
+
+  <div class="info-servicio">
+    <p><strong>Nombre:</strong> {{ servicio.nombre }}</p>
+    <p><strong>Descripción:</strong> {{ servicio.descripcion }}</p>
+    <p><strong>Precio:</strong> S/ {{ servicio.precio }}</p>
+    <p><strong>Duración:</strong> {{ servicio.duracion }} minutos</p>
+  </div>
+
+  <div class="info-veterinario mt-4" *ngIf="veterinario">
+    <h4 class="subtitulo">Veterinario asignado por especialidad</h4>
+    <div class="card-veterinario">
+      <img [src]="veterinario.foto" alt="Foto del veterinario" class="foto-veterinario" />
+      <div class="datos-veterinario">
+        <p><strong>Nombre:</strong> {{ veterinario.nombre }}</p>
+        <p><strong>Especialidad:</strong> {{ veterinario.especialidad }}</p>
+        <p><strong>Experiencia:</strong> {{ veterinario.experiencia }} años</p>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn btn-secondary mt-4" (click)="regresar()">Regresar</button>
+</div>
+
+<div *ngIf="!servicio" class="alerta-servicio container mt-4">
+  <p>Servicio no encontrado.</p>
+  <button class="btn btn-secondary mt-3" (click)="regresar()">Regresar</button>
+</div>
+
+
+
